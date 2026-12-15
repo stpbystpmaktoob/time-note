@@ -2516,8 +2516,13 @@
     var n = $('#storeInfo');
     if (!n) return;
     var at = (state.meta && state.meta.changedAt) ? hhmm(state.meta.changedAt) : '';
+    var dm = null;
+    try { dm = JSON.parse(localStorage.getItem('dreamMandalart.v1') || 'null'); } catch (e) { dm = null; }
+    var dmCells = 0;
+    if (dm && Array.isArray(dm.cells)) dmCells = dm.cells.filter(function (c) { return c && String(c).trim(); }).length;
     n.textContent = '이 기기 기록 ' + state.records.length + '건 · 실행 카드 ' + state.cards.length +
-      '개 · 발견 ' + state.finds.length + '건' + (at ? ' · 마지막 저장 ' + at : '');
+      '개 · 발견 ' + state.finds.length + '건' + (dm ? ' · 만다라트 ' + dmCells + '/81칸' : '') +
+      (at ? ' · 마지막 저장 ' + at : '');
   }
 
   /* ---------- render all ---------- */
@@ -2564,7 +2569,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     TAB_KEYS.forEach(function (k) { var s = $('#tab-' + k); if (s) s.hidden = (k !== name); });
-    if (window.__dmShow && (name === 'mandala' || name === 'board')) window.__dmShow(name);
+    if (window.__dmShow && (name === 'mandala' || name === 'board')) { window.__dmShow(name); renderStoreInfo(); }
     var bar = $('#tabs');
     if (bar) {
       var y = bar.getBoundingClientRect().top + window.pageYOffset - 2;
