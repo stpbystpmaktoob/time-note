@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F6FAFB">
-<meta name="description" content="시간 노트 - 하루의 흐름을 기록하고 관리하는 개인용 시간관리 웹앱">
+<meta name="description" content="타임노트 - 하루의 흐름을 기록하고 관리하는 개인용 시간관리 웹앱">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="시간 노트">
+<meta name="apple-mobile-web-app-title" content="타임노트">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>시간 노트</title>
+<title>타임노트</title>
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -660,7 +660,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div class="brand-text">
-          <h1>시간 노트</h1>
+          <h1>타임노트</h1>
           <p class="brand-sub">하루의 흐름을 물처럼 기록하는 곳</p>
         </div>
       </div>
@@ -673,7 +673,7 @@
   </header>
 
   <nav class="tabs" id="tabs" role="tablist">
-    <button type="button" class="tab active" data-tab="note" role="tab">시간 노트</button>
+    <button type="button" class="tab active" data-tab="note" role="tab">타임노트</button>
     <button type="button" class="tab" data-tab="cards" role="tab">실행 카드</button>
     <button type="button" class="tab" data-tab="found" role="tab">발견 노트</button>
   </nav>
@@ -725,7 +725,7 @@
   </section>
 
   <main>
-    <!-- ================= 시간 노트 ================= -->
+    <!-- ================= 타임노트 ================= -->
     <section id="tab-note">
       <div id="timerBox" class="timer idle"></div>
 
@@ -2068,7 +2068,7 @@
       } catch (err) {
         pendingImport = null;
         $('#importConfirm').hidden = true;
-        $('#importMsg').textContent = 'JSON 파일을 읽지 못했어요. 시간 노트에서 내보낸 파일인지 확인해 주세요.';
+        $('#importMsg').textContent = 'JSON 파일을 읽지 못했어요. 타임노트에서 내보낸 파일인지 확인해 주세요.';
       }
     };
     fr.readAsText(file);
