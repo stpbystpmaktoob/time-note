@@ -1536,10 +1536,10 @@
     <!-- ================= 인사이트 ================= -->
     <section id="tab-found" hidden>
       <div class="card">
-        <div class="card-head"><h2 class="card-title">오늘의 발견</h2><span class="hint">본 것과 내 것으로 만든 생각을 따로 적습니다.</span></div>
+        <div class="card-head"><h2 class="card-title">오늘의 인사이트</h2><span class="hint">새로 알게 된 것과 내 것으로 만든 생각을 따로 적습니다.</span></div>
         <form id="findForm">
           <label class="field">출처<input id="findSource" type="text" placeholder="링크, 책, 영상, 만난 사람"></label>
-          <label class="field">오늘의 발견<textarea id="findFound" rows="2" placeholder="새로 알게 된 것"></textarea></label>
+          <label class="field">오늘의 인사이트<textarea id="findFound" rows="2" placeholder="새로 알게 된 것"></textarea></label>
           <label class="field">내 깨달음<textarea id="findInsight" rows="2" placeholder="그것이 나에게 의미하는 것"></textarea></label>
           <label class="field">날짜<input id="findDate" type="date"></label>
           <div class="actions">
@@ -2695,23 +2695,23 @@
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return b.createdAt - a.createdAt;
     });
-    if (!items.length) { list.appendChild(el('p', { class: 'empty', text: '아직 저장한 발견이 없습니다.' })); return; }
+    if (!items.length) { list.appendChild(el('p', { class: 'empty', text: '아직 저장한 인사이트가 없습니다.' })); return; }
     items.forEach(function (f) {
       var item = el('article', { class: 'find-item', 'data-id': f.id });
       item.appendChild(el('div', { class: 'find-date', text: f.date }));
       if (editingFindId === f.id) {
         var src = el('input', { type: 'text', 'aria-label': '출처' }); src.value = f.source;
-        var fnd = el('textarea', { rows: '2', 'aria-label': '오늘의 발견' }); fnd.value = f.found;
+        var fnd = el('textarea', { rows: '2', 'aria-label': '오늘의 인사이트' }); fnd.value = f.found;
         var ins = el('textarea', { rows: '2', 'aria-label': '내 깨달음' }); ins.value = f.insight;
         var dt = el('input', { type: 'date', 'aria-label': '날짜' }); dt.value = f.date;
         item.appendChild(el('label', { class: 'field' }, '출처', src));
-        item.appendChild(el('label', { class: 'field' }, '오늘의 발견', fnd));
+        item.appendChild(el('label', { class: 'field' }, '오늘의 인사이트', fnd));
         item.appendChild(el('label', { class: 'field' }, '내 깨달음', ins));
         item.appendChild(el('label', { class: 'field' }, '날짜', dt));
         item.appendChild(el('div', { class: 'actions' },
           el('button', {
             type: 'button', class: 'btn small', onclick: function () {
-              if (!fnd.value.trim()) { toast('오늘의 발견을 적어 주세요.'); return; }
+              if (!fnd.value.trim()) { toast('오늘의 인사이트를 적어 주세요.'); return; }
               f.source = src.value.trim(); f.found = fnd.value.trim(); f.insight = ins.value.trim();
               f.date = dt.value || f.date;
               editingFindId = null; commit(); renderFinds(); toast('인사이트를 고쳤어요.');
@@ -2722,12 +2722,12 @@
       } else if (confirmingFindId === f.id) {
         item.appendChild(el('p', { class: 'find-found', text: f.found }));
         item.appendChild(el('div', { class: 'confirm' },
-          el('p', { text: '이 발견을 삭제할까요?' }),
+          el('p', { text: '이 인사이트를 삭제할까요?' }),
           el('div', { class: 'actions' },
             el('button', {
               type: 'button', class: 'btn small danger', onclick: function () {
                 state.finds = state.finds.filter(function (x) { return x.id !== f.id; });
-                confirmingFindId = null; commit(); renderFinds(); toast('발견을 삭제했어요.');
+                confirmingFindId = null; commit(); renderFinds(); toast('인사이트를 삭제했어요.');
               }
             }, '삭제'),
             el('button', { type: 'button', class: 'btn small ghost', onclick: function () { confirmingFindId = null; renderFinds(); } }, '취소')
@@ -2748,7 +2748,7 @@
   function addFind(ev) {
     if (ev) ev.preventDefault();
     var found = $('#findFound').value.trim();
-    if (!found) { $('#findMsg').textContent = '오늘의 발견을 적어 주세요.'; $('#findFound').focus(); return; }
+    if (!found) { $('#findMsg').textContent = '오늘의 인사이트를 적어 주세요.'; $('#findFound').focus(); return; }
     state.finds.push({
       id: uid(), source: $('#findSource').value.trim(), found: found,
       insight: $('#findInsight').value.trim(), date: $('#findDate').value || dateKey(Date.now()),
@@ -2975,7 +2975,7 @@
     var dmCells = 0;
     if (dm && Array.isArray(dm.cells)) dmCells = dm.cells.filter(function (c) { return c && String(c).trim(); }).length;
     n.textContent = '이 기기 기록 ' + state.records.length + '건 · 실행 카드 ' + state.cards.length +
-      '개 · 발견 ' + state.finds.length + '건' + (dm ? ' · 만다라트 ' + dmCells + '/81칸' : '') +
+      '개 · 인사이트 ' + state.finds.length + '건' + (dm ? ' · 만다라트 ' + dmCells + '/81칸' : '') +
       (at ? ' · 마지막 저장 ' + at : '');
   }
 
