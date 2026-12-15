@@ -1309,7 +1309,7 @@
   <nav class="tabs" id="tabs" role="tablist" aria-label="화면 선택">
     <button type="button" class="tab active" data-tab="note" role="tab" aria-selected="true" aria-controls="tab-note">타임노트</button>
     <button type="button" class="tab" data-tab="cards" role="tab" aria-selected="false" aria-controls="tab-cards">실행 카드</button>
-    <button type="button" class="tab" data-tab="found" role="tab" aria-selected="false" aria-controls="tab-found">발견 노트</button>
+    <button type="button" class="tab" data-tab="found" role="tab" aria-selected="false" aria-controls="tab-found">인사이트</button>
     <button type="button" class="tab" data-tab="mandala" role="tab" aria-selected="false" aria-controls="tab-mandala">만다라트</button>
     <button type="button" class="tab" data-tab="board" role="tab" aria-selected="false" aria-controls="tab-board">드림보드</button>
   </nav>
@@ -1322,7 +1322,7 @@
     <p class="hint">이 기기에는 입력할 때마다 바로 저장됩니다. 기기를 바꾸거나 기록을 백업하려면 파일로 주고받으세요.</p>
     <div class="settings-col" style="border-top:0;padding-top:0">
       <h3 class="sub-title">파일로 백업하고 옮기기</h3>
-      <p class="hint">기록·목표·키워드·회고·실행 카드·발견 노트와 만다라트·드림보드(비전 사진·버킷리스트)가 한 파일에 담깁니다.</p>
+      <p class="hint">기록·목표·키워드·회고·실행 카드·인사이트와 만다라트·드림보드(비전 사진·버킷리스트)가 한 파일에 담깁니다.</p>
       <div class="actions" style="margin-top:8px">
         <button type="button" class="btn" id="exportBtn">JSON 내보내기</button>
         <label class="btn ghost file-label">JSON 불러오기<input type="file" id="importFile" accept="application/json,.json"></label>
@@ -1533,7 +1533,7 @@
       <div id="cardList"></div>
     </section>
 
-    <!-- ================= 발견 노트 ================= -->
+    <!-- ================= 인사이트 ================= -->
     <section id="tab-found" hidden>
       <div class="card">
         <div class="card-head"><h2 class="card-title">오늘의 발견</h2><span class="hint">본 것과 내 것으로 만든 생각을 따로 적습니다.</span></div>
@@ -2714,7 +2714,7 @@
               if (!fnd.value.trim()) { toast('오늘의 발견을 적어 주세요.'); return; }
               f.source = src.value.trim(); f.found = fnd.value.trim(); f.insight = ins.value.trim();
               f.date = dt.value || f.date;
-              editingFindId = null; commit(); renderFinds(); toast('발견 노트를 고쳤어요.');
+              editingFindId = null; commit(); renderFinds(); toast('인사이트를 고쳤어요.');
             }
           }, '저장'),
           el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = null; renderFinds(); } }, '취소')
@@ -2757,7 +2757,7 @@
     $('#findSource').value = ''; $('#findFound').value = ''; $('#findInsight').value = '';
     $('#findMsg').textContent = '';
     commit(); renderFinds();
-    toast('발견 노트에 저장했어요.');
+    toast('인사이트에 저장했어요.');
   }
 
   /* ---------- sync ---------- */
