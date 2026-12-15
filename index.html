@@ -951,6 +951,8 @@
     grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
     min-height:176px;padding:22px 16px;border:1px dashed var(--line);border-radius:16px;background:var(--card-soft);text-align:center;
   }
+.dm-ph-empty-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--card);color:var(--aqua);box-shadow:var(--sh-xs)}
+.dm-ph-empty-ico svg{width:22px;height:22px}
 .dm-ph-empty p{margin:0;font-size:13px;font-weight:600;color:var(--faint);letter-spacing:-.01em;line-height:1.6;word-break:keep-all}
 .dm-ph-empty .btn{margin-top:2px}
 .dm-ph-count{white-space:normal}
@@ -3979,6 +3981,10 @@
     if (!state.photos.length) {
       var empty = document.createElement('div');
       empty.className = 'dm-ph-empty';
+      var ico = document.createElement('span');
+      ico.className = 'dm-ph-empty-ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.innerHTML = IMAGE_ICON;
       var msg = document.createElement('p');
       msg.textContent = '아직 넣은 사진이 없어요. 여러 장을 한 번에 골라도 됩니다.';
       var add = document.createElement('button');
@@ -3987,6 +3993,7 @@
       add.id = 'dm-photoEmptyAdd';
       add.textContent = '사진 추가';
       add.addEventListener('click', function () { $('#dm-photoFile').click(); });
+      empty.appendChild(ico);
       empty.appendChild(msg);
       empty.appendChild(add);
       host.appendChild(empty);
