@@ -5160,7 +5160,20 @@
     state.categories = clone(note.categories);
     state.schedules = clone(note.schedules);
     state.cards = clone(note.cards);
-    state.finds = clone(note.finds);
+    if (Array.isArray(note.findFolders) && note.findFolders.length) state.findFolders = clone(note.findFolders);
+    /* 예시 기록도 통합 카테고리로 이어 준다 (옛 폴더·유형 → catId) */
+    state.finds = clone(note.finds).map(function (f) {
+      var catId = catByIdIn(state.findCats, f.catId) ? f.catId : null;
+      if (!catId && f.folderId) {
+        var fo = state.findFolders.filter(function (x) { return x.id === f.folderId; })[0];
+        if (fo) catId = catIdForName(state.findCats, fo.name, true);
+      }
+      if (!catId && f.type) catId = catIdForName(state.findCats, String(f.type), false);
+      var cat = catByIdIn(state.findCats, catId);
+      f.catId = catId;
+      f.type = legacyTypeForCatName(cat ? cat.name : '');
+      return f;
+    });
     commit();
     renderAll();
     return true;
