@@ -667,6 +667,7 @@
   #cardList .item .order{margin:0 0 6px;font-size:11px;font-weight:800;color:var(--aqua-deep);letter-spacing:.02em}
   #cardList .item .actions{margin-top:auto;padding-top:12px}
   #cardList .item .btn.small{min-height:44px;font-size:13.5px;padding:6px 12px}
+  #cardList .item .card-undo{width:100%;margin:0 0 9px;border-style:dashed;background:var(--card)}
   #cardList .item textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card-soft);font-size:16px}
 
   /* ---------- finds ---------- */
@@ -1210,6 +1211,23 @@
   }
   .tn-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 
+  /* ---------- 탭 설정 · 접기 (UX 개선) ---------- */
+  .tabcfg-list{display:grid;gap:10px;margin:4px 0 16px}
+  .tabcfg-item{
+    display:flex;align-items:center;gap:11px;min-height:48px;padding:10px 13px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card-soft);
+    font-size:14.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;cursor:pointer;
+    transition:border-color .16s,background .16s,box-shadow .16s;
+  }
+  .tabcfg-item:hover{border-color:var(--tn-AC826)}
+  .tabcfg-item.on{background:var(--card);border-color:var(--tn-AC826);color:var(--ink);box-shadow:var(--sh-xs)}
+  .tabcfg-item input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--aqua);cursor:pointer}
+  .tabcfg-item span{flex:1;min-width:0}
+  .tabcfg-item em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:0}
+  .tabcfg-preset{display:flex;gap:8px;flex-wrap:wrap}
+  .tabcfg-preset .btn{flex:1 1 auto}
+  .cat-done{width:100%;margin-top:14px;min-height:52px;font-size:15.5px;border-radius:16px}
+
 </style>
 
 <script>
@@ -1420,6 +1438,7 @@
       <div class="top-right">
         <span class="today" id="todayLabel"></span>
         <button type="button" class="btn small ghost" id="themeToggle">테마</button>
+        <button type="button" class="btn small ghost" id="tabCfgToggle" aria-expanded="false" aria-controls="tabCfgPanel">탭 설정</button>
         <button type="button" class="btn small ghost" id="settingsToggle">저장·동기화</button>
       </div>
     </div>
@@ -1433,6 +1452,19 @@
     <button type="button" class="tab" data-tab="mandala" role="tab" aria-selected="false" aria-controls="tab-mandala">만다라트</button>
     <button type="button" class="tab" data-tab="board" role="tab" aria-selected="false" aria-controls="tab-board">드림보드</button>
   </nav>
+
+  <section class="card" id="tabCfgPanel" hidden>
+    <div class="card-head">
+      <h2 class="card-title">탭 설정</h2>
+      <button type="button" class="btn small ghost" id="tabCfgClose">닫기</button>
+    </div>
+    <p class="hint">쓰는 탭만 켜 두세요. 꺼 둔 탭의 기록은 지워지지 않고, 다시 켜면 그대로 보여요. 탭은 하나 이상 켜져 있어야 해요.</p>
+    <div class="tabcfg-list" id="tabCfgList" role="group" aria-label="보일 탭 고르기"></div>
+    <div class="tabcfg-preset">
+      <button type="button" class="btn small" id="tabCfgLight">가볍게 시작 (타임노트+실행카드만)</button>
+      <button type="button" class="btn small ghost" id="tabCfgAll">5개 모두 켜기</button>
+    </div>
+  </section>
 
   <section class="card" id="settingsPanel" hidden>
     <div class="card-head">
@@ -1533,8 +1565,12 @@
       <div class="card" id="cardWeek">
         <div class="card-head">
           <h2 class="card-title">이번 주</h2>
-          <span class="hint" id="weekRange"></span>
+          <div class="head-actions">
+            <span class="hint" id="weekRange"></span>
+            <button type="button" class="btn small ghost" id="weekFold" aria-expanded="true" aria-controls="weekBody">접기 ▾</button>
+          </div>
         </div>
+        <div id="weekBody">
         <div class="goal-row">
           <label for="weekGoal">이번 주 목표</label>
           <input id="weekGoal" type="text" placeholder="예: 매일 30분씩 기록하기">
@@ -1549,6 +1585,7 @@
         <p class="hint">옅은 점선 무늬는 고정 일정이에요.</p>
         <h3 class="sub-title">주간 합계</h3>
         <div class="totals" id="totals"></div>
+        </div>
       </div>
 
         </div>
@@ -2287,6 +2324,10 @@
     }, '추가');
     addRow.appendChild(newName); addRow.appendChild(newColor); addRow.appendChild(addBtn);
     box.appendChild(addRow);
+    box.appendChild(el('button', {
+      type: 'button', class: 'btn cat-done', id: 'catDone',
+      onclick: function () { editMode = false; renderCats(); toast('카테고리 편집을 끝냈어요.'); }
+    }, '편집 완료'));
   }
 
   function moveCat(i, dir) {
@@ -2835,6 +2876,11 @@
         item.appendChild(el('p', { class: 'problem', text: c.problem }));
         item.appendChild(el('p', { class: 'actionline' }, el('b', { text: '우선순위' }), ' ' + c.priority));
         item.appendChild(el('p', { class: 'actionline' }, el('b', { text: '행동' }), c.action || '—'));
+        if (c.status === '완료') {
+          item.appendChild(el('button', {
+            type: 'button', class: 'btn small ghost card-undo', onclick: function () { revertCard(c.id); }
+          }, '↩ 진행 중으로 되돌리기'));
+        }
         item.appendChild(el('div', { class: 'actions' },
           el('button', {
             type: 'button', class: 'btn small ghost' + (c.status === '완료' ? ' on' : ''), onclick: function () { verdict(c.id, '완료'); }
@@ -2856,6 +2902,15 @@
     c.verdictAt = Date.now();
     commit(); renderCards();
     toast(status === '완료' ? '완료로 표시했어요.' : '다시 시도로 표시했어요.');
+  }
+  /* 잘못 누른 완료 되돌리기: 상태만 진행 중으로 돌리고 시작일·기록은 그대로 둔다. */
+  function revertCard(id) {
+    var c = state.cards.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    c.status = '진행중';
+    c.verdictAt = null;
+    commit(); renderCards();
+    toast('진행 중으로 되돌렸어요.');
   }
   function addCard(ev) {
     if (ev) ev.preventDefault();
@@ -3612,7 +3667,26 @@
 
   /* ---------- wiring ---------- */
   var TAB_KEYS = ['note', 'cards', 'found', 'mandala', 'board'];
+  var TAB_LABELS = { note: '타임노트', cards: '실행 카드', found: '인사이트', mandala: '만다라트', board: '드림보드' };
+
+  /* 탭 표시/숨기기: 꺼 둔 탭은 화면에서만 감추고 기록은 그대로 둔다. */
+  var TAB_CFG_KEY = 'timeNoteTabs.v1';
+  var visibleTabs = (function () {
+    var raw = null;
+    try { raw = localStorage.getItem(TAB_CFG_KEY); } catch (e) { return TAB_KEYS.slice(); }
+    if (!raw) return TAB_KEYS.slice();
+    try {
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return TAB_KEYS.slice();
+      var picked = TAB_KEYS.filter(function (k) { return arr.indexOf(k) >= 0; });
+      return picked.length ? picked : TAB_KEYS.slice();
+    } catch (e) { return TAB_KEYS.slice(); }
+  })();
+  function saveTabVis() {
+    try { localStorage.setItem(TAB_CFG_KEY, JSON.stringify(visibleTabs)); } catch (e) { /* 저장 불가 환경 */ }
+  }
   function switchTab(name) {
+    if (visibleTabs.indexOf(name) < 0) name = visibleTabs[0];
     $$('#tabs .tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === name;
       b.classList.toggle('active', on);
@@ -3626,6 +3700,60 @@
       window.scrollTo({ top: y > 0 ? y : 0 });
     }
   }
+  function applyTabVis() {
+    $$('#tabs .tab').forEach(function (b) {
+      b.hidden = visibleTabs.indexOf(b.getAttribute('data-tab')) < 0;
+    });
+    var active = $('#tabs .tab.active');
+    if (!active || active.hidden) switchTab(visibleTabs[0]);
+    renderTabCfg();
+  }
+  function renderTabCfg() {
+    var list = $('#tabCfgList');
+    if (!list) return;
+    list.textContent = '';
+    TAB_KEYS.forEach(function (k) {
+      var on = visibleTabs.indexOf(k) >= 0;
+      var row = el('label', { class: 'tabcfg-item' + (on ? ' on' : '') });
+      var cb = el('input', { type: 'checkbox', 'data-tab-key': k });
+      cb.checked = on;
+      cb.addEventListener('change', function () { setTabVisible(k, cb.checked); });
+      row.appendChild(cb);
+      row.appendChild(el('span', { text: TAB_LABELS[k] }));
+      if (k === 'note') row.appendChild(el('em', { text: '기본' }));
+      list.appendChild(row);
+    });
+  }
+  function setTabVisible(k, on) {
+    if (on) {
+      if (visibleTabs.indexOf(k) < 0) {
+        visibleTabs = TAB_KEYS.filter(function (x) { return x === k || visibleTabs.indexOf(x) >= 0; });
+      }
+    } else {
+      if (visibleTabs.length <= 1) { toast('탭은 하나 이상 켜 두어야 해요.'); renderTabCfg(); return; }
+      visibleTabs = visibleTabs.filter(function (x) { return x !== k; });
+    }
+    saveTabVis();
+    applyTabVis();
+  }
+
+  /* 이번 주(요일 타임라인·주간 합계) 접기/펼치기 */
+  var WEEK_FOLD_KEY = 'timeNoteWeekFold.v1';
+  function setWeekFold(folded, save) {
+    var body = $('#weekBody'), btn = $('#weekFold');
+    if (!body || !btn) return;
+    body.hidden = !!folded;
+    btn.textContent = folded ? '펼치기 ▴' : '접기 ▾';
+    btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    if (save) { try { localStorage.setItem(WEEK_FOLD_KEY, folded ? '1' : '0'); } catch (e) { /* 저장 불가 환경 */ } }
+  }
+  function initWeekFold() {
+    var folded = false;
+    try { folded = localStorage.getItem(WEEK_FOLD_KEY) === '1'; } catch (e) { /* 기본은 펼침 */ }
+    setWeekFold(folded, false);
+    var btn = $('#weekFold');
+    if (btn) btn.addEventListener('click', function () { setWeekFold(!$('#weekBody').hidden, true); });
+  }
 
   function init() {
     $('#tabs').addEventListener('click', function (ev) {
@@ -3638,6 +3766,29 @@
       if (!p.hidden) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('#settingsClose').addEventListener('click', function () { $('#settingsPanel').hidden = true; });
+
+    $('#tabCfgToggle').addEventListener('click', function () {
+      var p = $('#tabCfgPanel');
+      p.hidden = !p.hidden;
+      $('#tabCfgToggle').setAttribute('aria-expanded', p.hidden ? 'false' : 'true');
+      if (!p.hidden) { renderTabCfg(); p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    $('#tabCfgClose').addEventListener('click', function () {
+      $('#tabCfgPanel').hidden = true;
+      $('#tabCfgToggle').setAttribute('aria-expanded', 'false');
+    });
+    $('#tabCfgLight').addEventListener('click', function () {
+      visibleTabs = ['note', 'cards'];
+      saveTabVis(); applyTabVis();
+      toast('타임노트와 실행 카드만 켰어요.');
+    });
+    $('#tabCfgAll').addEventListener('click', function () {
+      visibleTabs = TAB_KEYS.slice();
+      saveTabVis(); applyTabVis();
+      toast('다섯 탭을 모두 켰어요.');
+    });
+    applyTabVis();
+    initWeekFold();
 
     $('#editToggle').addEventListener('click', function () {
       editMode = !editMode;
