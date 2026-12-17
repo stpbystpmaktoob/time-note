@@ -691,13 +691,6 @@
   .find-item .btn.small{font-size:13.5px}
 
   /* ---------- 인사이트 · 폴더형 대시보드 ---------- */
-  #findForm .find-row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-  #findForm .find-row3 > label.field{min-width:0}
-  #findForm .find-row3 > label.field:first-child{grid-column:1/-1}
-  @media (min-width:760px){
-    #findForm .find-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    #findForm .find-row3 > label.field:first-child{grid-column:auto}
-  }
   .find-meta{display:flex;flex-wrap:wrap;gap:0 12px}
   .find-meta > label.field{flex:1 1 240px;min-width:0;margin-bottom:13px}
   label.field span.opt{font-weight:700;color:var(--faint);letter-spacing:0}
@@ -808,6 +801,62 @@
   .find-item .lec-row > label.field{font-size:12px}
   .find-item .find-edit-row > label.field{font-size:12px}
   .find-item .field + .field{margin-top:0}
+
+  /* ---------- 인사이트 유형 (펼침목록 + 관리) ---------- */
+  #findForm .find-row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  #findForm .find-row3 > label.field,#findForm .find-row3 > .field{min-width:0}
+  #findForm .find-row3 > *:first-child{grid-column:1/-1}
+  @media (min-width:760px){
+    #findForm .find-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #findForm .find-row3 > *:first-child{grid-column:auto}
+  }
+  .field.find-kind-field{display:block;margin:0 0 13px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;min-width:0}
+  .field.find-kind-field > .field-label{display:block}
+  .kind-line{display:flex;gap:8px;margin-top:6px;min-width:0}
+  .kind-line > select{
+    flex:1 1 auto;min-width:0;width:100%;display:block;padding:11px 13px;border:1px solid var(--line);
+    border-radius:13px;background:var(--card-soft);font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.01em;
+  }
+  .kind-line > select:focus{background:#fff;border-color:var(--tn-AC588);box-shadow:var(--ring);outline:0}
+  .kind-manage{flex:0 0 auto;min-height:46px;padding:0 14px;border-radius:13px;font-size:13.5px;white-space:nowrap}
+  .kind-manage[aria-expanded="true"],.kind-manage[aria-expanded="true"]:hover{
+    background:linear-gradient(135deg,var(--mint),var(--aqua));border-color:transparent;color:#fff;
+    box-shadow:0 10px 20px -14px rgba(var(--aqua-rgb),.95);
+  }
+  .type-panel{grid-column:1/-1;margin:0 0 14px;padding:13px;border:1px solid var(--tn-AC826);border-radius:16px;background:var(--card-soft)}
+  .type-panel-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .type-panel-head strong{font-size:13.5px;letter-spacing:-.01em}
+  .type-panel-head .hint{margin:0}
+  .type-list{list-style:none;display:grid;gap:7px;margin:0 0 10px;padding:0}
+  .type-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:13px;background:#fff}
+  .type-row.on{border-color:var(--aqua);background:var(--tn-AC960)}
+  .type-row.is-ask{border-color:#FBD5DB;background:var(--coral-soft)}
+  .type-name{
+    flex:1 1 auto;min-width:0;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;
+    color:var(--ink);font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-align:left;cursor:pointer;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .type-name:hover{background:var(--tn-AC960)}
+  .type-row.on .type-name{color:var(--aqua-deep)}
+  .type-flag{flex:none;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+  .type-ask-note{flex:1 1 100%;margin:2px 0 4px;padding:0 8px;font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.45}
+  .type-btns{display:flex;gap:6px;flex:none;margin-left:auto}
+  .type-btns .btn.small,.type-row .btn.small{min-height:44px;padding:6px 11px;font-size:13.5px;border-radius:11px}
+  .type-row .type-del{padding:6px 10px;color:var(--muted)}
+  .type-add{display:flex;gap:8px;min-width:0}
+  .type-add input{
+    flex:1 1 auto;min-width:0;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:13px;
+    background:#fff;font-size:16px;font-weight:500;color:var(--ink);letter-spacing:-.01em;
+  }
+  .type-add input:focus{border-color:var(--tn-AC588);box-shadow:var(--ring);outline:0}
+  .type-add .btn{flex:0 0 auto;min-height:46px;padding:0 16px;border-radius:13px;white-space:nowrap}
+  .type-msg{margin:8px 0 0;font-size:12px;font-weight:800;color:var(--aqua-deep);line-height:1.45}
+  .type-msg:empty{display:none}
+  /* 날짜 입력칸이 카드 밖으로 삐져나가지 않도록 */
+  label.field > input,label.field > textarea,label.field > select{min-width:0;max-width:100%;box-sizing:border-box}
+  input[type="date"],input[type="datetime-local"],input[type="month"],input[type="time"]{
+    min-width:0;max-width:100%;width:100%;box-sizing:border-box;
+  }
 
   /* ---------- settings ---------- */
   .settings-grid{display:grid;gap:22px}
@@ -1697,15 +1746,27 @@
 
         <form id="findForm">
           <div class="find-row3">
-            <label class="field">유형
-              <select id="findKind">
-                <option value="memo">일반 메모</option>
-                <option value="lecture">유튜브·강의</option>
-                <option value="book">책·아티클</option>
-              </select>
-            </label>
+            <div class="field find-kind-field">
+              <span class="field-label">유형</span>
+              <div class="kind-line">
+                <select id="findKind" aria-label="유형"></select>
+                <button type="button" class="btn small ghost kind-manage" id="findKindManage" aria-expanded="false" aria-controls="findTypePanel">관리</button>
+              </div>
+            </div>
             <label class="field">폴더<select id="findFolder"></select></label>
             <label class="field">날짜<input id="findDate" type="date"></label>
+          </div>
+          <div class="type-panel" id="findTypePanel" hidden>
+            <div class="type-panel-head">
+              <strong>유형 관리</strong>
+              <span class="hint">자주 쓰는 유형을 직접 만들고 지울 수 있어요.</span>
+            </div>
+            <ul class="type-list" id="findTypeList"></ul>
+            <div class="type-add">
+              <input id="findTypeNew" type="text" maxlength="12" placeholder="새 유형 이름 (예: 운동 일지)" aria-label="새 유형 이름" autocomplete="off">
+              <button type="button" class="btn small" id="findTypeAdd">추가</button>
+            </div>
+            <p class="type-msg" id="findTypeMsg" role="status" aria-live="polite"></p>
           </div>
           <label class="field"><span id="findTitleLabel">제목 <span class="opt">(선택)</span></span><input id="findTitle" type="text" maxlength="80" placeholder="한 줄 제목 (선택)"></label>
           <label class="field"><span id="findBodyLabel">내용</span><textarea id="findBody" rows="2" placeholder="새로 알게 된 것"></textarea></label>
@@ -1727,12 +1788,7 @@
       </div>
       <div class="folder-board" id="folderBoard"></div>
 
-      <div class="filters find-filters" id="findTypeFilter" role="group" aria-label="유형 필터">
-        <button type="button" class="chip active" data-kind="all">전체</button>
-        <button type="button" class="chip" data-kind="lecture">유튜브·강의</button>
-        <button type="button" class="chip" data-kind="book">책·아티클</button>
-        <button type="button" class="chip" data-kind="memo">일반 메모</button>
-      </div>
+      <div class="filters find-filters" id="findTypeFilter" role="group" aria-label="유형 필터"></div>
       <div class="find-list-head"><h3 id="findListTitle">전체 기록</h3><span class="cnt" id="findListCount"></span></div>
       <div id="findList"></div>
     </section>
@@ -2045,6 +2101,107 @@
     return { h: h, m: mm };
   }
 
+  /* ---------- 인사이트 유형 (커스터마이징) ---------- */
+  var TYPES_KEY = 'timeNoteInsightTypes.v1';
+  var TYPE_BASE = {
+    memo: {
+      name: '일반 메모', mode: 'memo',
+      title: '제목 <span class="opt">(선택)</span>', titlePh: '한 줄 제목 (선택)',
+      body: '내용', bodyPh: '새로 알게 된 것을 한두 줄로',
+      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '원하면 적어 두세요',
+      status: null, link: false, submit: '저장'
+    },
+    lecture: {
+      name: '유튜브·강의', mode: 'doc',
+      title: '강의 제목', titlePh: '예: 하루 15분 글쓰기 루틴',
+      body: '배운 핵심 요약', bodyPh: '1~3줄로 정리',
+      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '예: 내일 아침 10분 쓰기',
+      status: ['수강중', '완강'], link: true, submit: '강의 기록 저장'
+    },
+    book: {
+      name: '독서·아티클', mode: 'doc',
+      title: '책·아티클 제목', titlePh: '예: 아주 작은 습관의 힘',
+      body: '핵심 요약', bodyPh: '1~3줄로 정리',
+      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '예: 잠들기 전 5쪽 읽기',
+      status: ['읽는중', '완독'], link: true, submit: '책 기록 저장'
+    },
+    meeting: {
+      name: '대화·미팅', mode: 'doc',
+      title: '누구와 나눈 이야기', titlePh: '예: 김대표님 미팅',
+      body: '오간 이야기·배운 점', bodyPh: '2~3줄로 정리',
+      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '예: 다음 주까지 제안서 보내기',
+      status: null, link: false, submit: '대화 기록 저장'
+    }
+  };
+  var DEFAULT_TYPES = [
+    { id: 'memo', name: '일반 메모' },
+    { id: 'lecture', name: '유튜브·강의' },
+    { id: 'book', name: '독서·아티클' },
+    { id: 'meeting', name: '대화·미팅' }
+  ];
+  /* 예전 기록의 유형 값(영문 id·한글 이름)을 지금 유형으로 이어 준다. */
+  var LEGACY_TYPES = {
+    memo: 'memo', '일반 메모': 'memo', '메모': 'memo',
+    lecture: 'lecture', '유튜브·강의': 'lecture', '유튜브': 'lecture', '유튜브강의': 'lecture', youtube: 'lecture',
+    book: 'book', '책·아티클': 'book', '독서·아티클': 'book', '책': 'book', '독서': 'book',
+    meeting: 'meeting', '대화·미팅': 'meeting', '대화': 'meeting', '미팅': 'meeting'
+  };
+  function loadInsightTypes() {
+    var raw = [];
+    try { raw = JSON.parse(localStorage.getItem(TYPES_KEY) || '[]'); } catch (e) { raw = []; }
+    if (!Array.isArray(raw)) raw = [];
+    var out = [], seen = {};
+    raw.forEach(function (t) {
+      var id = String((t && t.id) || '').replace(/\s+/g, '').slice(0, 24);
+      var name = String((t && t.name) || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+      if (!id || !name || seen[id]) return;
+      seen[id] = 1;
+      out.push({ id: id, name: name });
+    });
+    if (!out.length) out = DEFAULT_TYPES.map(function (t) { return { id: t.id, name: t.name }; });
+    return out;
+  }
+  var insightTypes = loadInsightTypes();
+  function saveInsightTypes() {
+    try {
+      localStorage.setItem(TYPES_KEY, JSON.stringify(insightTypes.map(function (t) { return { id: t.id, name: t.name }; })));
+    } catch (e) {}
+  }
+  function typeById(id) {
+    var k = String(id == null ? '' : id);
+    return insightTypes.filter(function (t) { return t.id === k; })[0] || null;
+  }
+  function resolveTypeId(v) {
+    var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (typeById(s)) return s;
+    var low = s.toLowerCase();
+    var byName = insightTypes.filter(function (t) { return t.name.toLowerCase() === low; })[0];
+    if (byName) return byName.id;
+    var legacy = LEGACY_TYPES[s] || LEGACY_TYPES[low];
+    return (legacy && typeById(legacy)) ? legacy : '';
+  }
+  function typeMeta(id) {
+    var t = typeById(id) || insightTypes[0];
+    var base = TYPE_BASE[t.id];
+    if (base) {
+      return {
+        id: t.id, name: t.name, mode: base.mode,
+        title: base.title, titlePh: base.titlePh,
+        body: base.body, bodyPh: base.bodyPh,
+        apply: base.apply, applyPh: base.applyPh,
+        status: base.status, link: base.link, submit: base.submit
+      };
+    }
+    return {
+      id: t.id, name: t.name, mode: 'basic',
+      title: '제목 <span class="opt">(선택)</span>', titlePh: '한 줄 제목 (선택)',
+      body: '내용', bodyPh: '새로 알게 된 것을 적어 두세요',
+      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '원하면 적어 두세요',
+      status: null, link: true, submit: '저장'
+    };
+  }
+
   /* ---------- state ---------- */
   function emptyState() {
     return {
@@ -2109,9 +2266,13 @@
     });
     var folderIds = s.findFolders.map(function (f) { return f.id; });
     s.finds = (Array.isArray(o.finds) ? o.finds : []).map(function (f) {
-      var isLec = f.type === 'lecture';
-      var isBook = f.type === 'book' || (isLec && f.tag === '책·아티클');
-      var type = isBook ? 'book' : (isLec ? 'lecture' : 'memo');
+      /* 유형: 지금 유형 목록 → 이름 → 옛 값(youtube·유튜브·강의 등) 순서로 이어 준다. */
+      var type = resolveTypeId(f.type);
+      if (!type) {
+        var legacyBook = f.type === 'lecture' && f.tag === '책·아티클';
+        type = legacyBook ? 'book' : '';
+      }
+      if (!type) type = insightTypes[0].id;
       /* 폴더: 저장된 값이 있으면 그대로, 옛 기록(폴더 없음)은 유형에 맞는 기본 폴더로 옮긴다. */
       var hasFolder = Object.prototype.hasOwnProperty.call(f, 'folderId');
       var folderId = (hasFolder && f.folderId && folderIds.indexOf(f.folderId) >= 0) ? f.folderId : null;
@@ -2119,9 +2280,12 @@
         if (type === 'book') folderId = folderIdByName(s.findFolders, '도서');
         else if (type === 'lecture') folderId = folderIdByName(s.findFolders, '자기계발');
       }
-      var status = f.status === '완강' || f.status === '완독'
-        ? (type === 'book' ? '완독' : '완강')
-        : (type === 'book' ? '읽는중' : '수강중');
+      var meta = typeMeta(type);
+      var status = '';
+      if (meta.status && meta.status.length) {
+        status = meta.status.indexOf(f.status) >= 0 ? f.status
+          : ((f.status === '완강' || f.status === '완독') ? meta.status[1] : meta.status[0]);
+      }
       return {
         id: f.id || uid(), type: type,
         source: String(f.source || ''), found: String(f.found || ''),
@@ -2157,8 +2321,9 @@
   var editingSched = null;
   var editingCard = null, cardFilter = '전체', editingCardId = null, confirmingCardId = null;
   var editingFindId = null, confirmingFindId = null;
-  var findKind = 'memo', findFolderId = 'all', findTypeFilter = 'all';
+  var findKind = insightTypes[0].id, findFolderId = 'all', findTypeFilter = 'all';
   var folderAddOpen = false, folderEditId = null, folderDeleteId = null;
+  var typeDeleteId = null;
   var pendingImport = null;
   var selDayKey = null, monthCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   var lastDayKey = dateKey(Date.now());
@@ -2928,27 +3093,6 @@
   }
 
   /* ---------- finds (인사이트 · 폴더형 대시보드) ---------- */
-  var FIND_KINDS = { memo: '일반 메모', lecture: '유튜브·강의', book: '책·아티클' };
-  var FIND_KIND_UI = {
-    memo: {
-      title: '제목 <span class="opt">(선택)</span>', titlePh: '한 줄 제목 (선택)',
-      body: '내용', bodyPh: '새로 알게 된 것을 한두 줄로',
-      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '원하면 적어 두세요',
-      status: null, submit: '저장'
-    },
-    lecture: {
-      title: '강의 제목', titlePh: '예: 하루 15분 글쓰기 루틴',
-      body: '배운 핵심 요약', bodyPh: '1~3줄로 정리',
-      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '예: 내일 아침 10분 쓰기',
-      status: ['수강중', '완강'], submit: '강의 기록 저장'
-    },
-    book: {
-      title: '책·아티클 제목', titlePh: '예: 아주 작은 습관의 힘',
-      body: '핵심 요약', bodyPh: '1~3줄로 정리',
-      apply: '바로 적용할 1가지 <span class="opt">(선택)</span>', applyPh: '예: 잠들기 전 5쪽 읽기',
-      status: ['읽는중', '완독'], submit: '책 기록 저장'
-    }
-  };
   var FIND_LINK_MSG = '링크는 https:// 또는 http://로 시작하는 주소만 저장할 수 있어요.';
   var FC_ICONS = {
     all: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.4" y="3.4" width="7.4" height="7.4" rx="2" fill="currentColor" opacity=".18"/><rect x="13.2" y="3.4" width="7.4" height="7.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3.4" y="13.2" width="7.4" height="7.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13.2" y="13.2" width="7.4" height="7.4" rx="2" fill="currentColor" opacity=".18"/></svg>',
@@ -2984,7 +3128,8 @@
     } catch (e) { return ''; }
   }
   function findKindOf(f) {
-    return FIND_KINDS[f.type] ? f.type : 'memo';
+    var id = resolveTypeId(f && f.type);
+    return id || (insightTypes[0] ? insightTypes[0].id : 'memo');
   }
   function findBody(f) {
     return f.found || f.summary || '';
@@ -3015,35 +3160,183 @@
     if (want && folderById(want)) sel.value = want;
     else sel.value = '';
   }
+  function renderKindOptions() {
+    var sel = $('#findKind');
+    if (!sel) return;
+    var want = resolveTypeId(sel.value) || findKind;
+    sel.textContent = '';
+    insightTypes.forEach(function (t) {
+      sel.appendChild(el('option', { value: t.id, text: t.name }));
+    });
+    if (!typeById(want)) want = insightTypes[0].id;
+    sel.value = want;
+    findKind = want;
+  }
   function syncFindKindUI() {
     var box = $('#findKind');
-    var kind = box && FIND_KIND_UI[box.value] ? box.value : 'memo';
-    findKind = kind;
-    var ui = FIND_KIND_UI[kind];
+    var id = box ? resolveTypeId(box.value) : findKind;
+    if (!id) id = insightTypes[0].id;
+    findKind = id;
+    var ui = typeMeta(id);
     if ($('#findTitleLabel')) $('#findTitleLabel').innerHTML = ui.title;
     if ($('#findTitle')) $('#findTitle').placeholder = ui.titlePh;
     if ($('#findBodyLabel')) $('#findBodyLabel').textContent = ui.body;
     if ($('#findBody')) $('#findBody').placeholder = ui.bodyPh;
     if ($('#findApplyLabel')) $('#findApplyLabel').innerHTML = ui.apply;
     if ($('#findApply')) $('#findApply').placeholder = ui.applyPh;
-    var isDoc = kind !== 'memo';
-    if ($('#findUrlField')) $('#findUrlField').hidden = !isDoc;
-    if ($('#findStatusField')) $('#findStatusField').hidden = !isDoc;
+    if ($('#findUrlField')) $('#findUrlField').hidden = !ui.link;
+    if ($('#findStatusField')) $('#findStatusField').hidden = !(ui.status && ui.status.length);
     fillFindStatus($('#findStatus'), ui.status, null);
     if ($('#findSubmit')) $('#findSubmit').textContent = ui.submit;
+    renderTypePanel();
   }
   function fillFindStatus(sel, options, current) {
     if (!sel) return;
-    var list = options && options.length ? options : ['수강중', '완강'];
+    var list = options && options.length ? options : [];
     var want = current || sel.value;
     sel.textContent = '';
     list.forEach(function (v) { sel.appendChild(el('option', { value: v, text: v })); });
-    sel.value = list.indexOf(want) >= 0 ? want : list[0];
+    if (list.length) sel.value = list.indexOf(want) >= 0 ? want : list[0];
   }
-  function kindBadge(type) {
-    if (type === 'lecture') return el('span', { class: 'find-type-badge', 'data-k': 'lecture', text: '유튜브·강의' });
-    if (type === 'book') return el('span', { class: 'find-type-badge', 'data-k': 'book', text: '책·아티클' });
-    return null;
+  function kindBadge(id) {
+    var t = typeById(id);
+    if (!t || t.id === 'memo') return null;
+    var k = (t.id === 'lecture' || t.id === 'book') ? t.id : 'custom';
+    return el('span', { class: 'find-type-badge', 'data-k': k, text: t.name });
+  }
+  /* ---------- 유형 관리 ---------- */
+  function typeMsg(text) {
+    var n = $('#findTypeMsg');
+    if (n) n.textContent = text || '';
+  }
+  function typeFallbackOf(id) {
+    return insightTypes.filter(function (t) { return t.id !== id; })[0] || null;
+  }
+  function renderTypeFilter() {
+    var box = $('#findTypeFilter');
+    if (!box) return;
+    if (findTypeFilter !== 'all' && !typeById(findTypeFilter)) findTypeFilter = 'all';
+    box.textContent = '';
+    box.appendChild(el('button', {
+      type: 'button', class: 'chip' + (findTypeFilter === 'all' ? ' active' : ''), 'data-kind': 'all'
+    }, '전체'));
+    insightTypes.forEach(function (t) {
+      box.appendChild(el('button', {
+        type: 'button', class: 'chip' + (findTypeFilter === t.id ? ' active' : ''), 'data-kind': t.id, text: t.name
+      }));
+    });
+  }
+  function renderTypePanel() {
+    var box = $('#findTypeList');
+    if (!box) return;
+    box.textContent = '';
+    insightTypes.forEach(function (t) {
+      var row = el('li', { class: 'type-row' + (t.id === findKind ? ' on' : '') });
+      if (typeDeleteId === t.id) {
+        var fb = typeFallbackOf(t.id);
+        var n = state.finds.filter(function (f) { return findKindOf(f) === t.id; }).length;
+        row.classList.add('is-ask');
+        row.appendChild(el('p', { class: 'type-ask-note', text: '「' + t.name + '」 유형을 삭제할까요?' }));
+        row.appendChild(el('span', { class: 'type-flag', text: n && fb ? '기록 ' + n + '건은 「' + fb.name + '」에 합쳐요' : (n ? '' : '기록 없음') }));
+        row.appendChild(el('div', { class: 'type-btns' },
+          el('button', { type: 'button', class: 'btn small danger', 'data-type-del': t.id }, '삭제'),
+          el('button', { type: 'button', class: 'btn small ghost', 'data-type-cancel': '1' }, '취소')
+        ));
+        box.appendChild(row);
+        return;
+      }
+      row.appendChild(el('button', {
+        type: 'button', class: 'type-name', 'data-type-pick': t.id, 'aria-pressed': t.id === findKind ? 'true' : 'false'
+      }, t.name));
+      if (t.id === findKind) row.appendChild(el('span', { class: 'type-flag', text: '지금 선택' }));
+      var del = el('button', {
+        type: 'button', class: 'btn small ghost type-del', 'data-type-ask': t.id,
+        'aria-label': t.name + ' 유형 삭제', title: '이 유형 삭제'
+      }, '삭제');
+      if (insightTypes.length <= 1) del.disabled = true;
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  function toggleTypePanel(force) {
+    var box = $('#findTypePanel');
+    var btn = $('#findKindManage');
+    if (!box) return;
+    var open = typeof force === 'boolean' ? force : !!box.hidden;
+    box.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { typeDeleteId = null; typeMsg(''); renderTypePanel(); }
+  }
+  function onTypeListClick(ev) {
+    var t = ev.target, b;
+    if (!t || !t.closest) return;
+    if ((b = t.closest('[data-type-ask]'))) {
+      typeDeleteId = b.getAttribute('data-type-ask');
+      renderTypePanel();
+      return;
+    }
+    if (t.closest('[data-type-cancel]')) { typeDeleteId = null; typeMsg(''); renderTypePanel(); return; }
+    if ((b = t.closest('[data-type-del]'))) { deleteInsightType(b.getAttribute('data-type-del')); return; }
+    if ((b = t.closest('[data-type-pick]'))) {
+      var sel = $('#findKind');
+      if (sel) { sel.value = b.getAttribute('data-type-pick'); syncFindKindUI(); }
+      return;
+    }
+  }
+  function addInsightType(name) {
+    name = String(name == null ? '' : name).replace(/\s+/g, ' ').trim().slice(0, 12);
+    if (!name) {
+      typeMsg('새 유형 이름을 적어 주세요.');
+      var i0 = $('#findTypeNew'); if (i0) i0.focus();
+      return;
+    }
+    if (insightTypes.some(function (t) { return t.name.toLowerCase() === name.toLowerCase(); })) {
+      typeMsg('같은 이름의 유형이 이미 있어요.');
+      return;
+    }
+    var id = 'k_' + uid();
+    insightTypes.push({ id: id, name: name });
+    saveInsightTypes();
+    typeDeleteId = null;
+    var sel = $('#findKind');
+    if (sel) { renderKindOptions(); sel.value = id; findKind = id; }
+    syncFindKindUI();
+    renderTypeFilter();
+    renderTypePanel();
+    renderFinds();
+    var inp = $('#findTypeNew'); if (inp) inp.value = '';
+    typeMsg('「' + name + '」 유형을 추가했어요.');
+    toast('「' + name + '」 유형을 추가했어요.');
+  }
+  function deleteInsightType(id) {
+    var t = typeById(id);
+    if (!t) return;
+    if (insightTypes.length <= 1) {
+      typeDeleteId = null;
+      renderTypePanel();
+      typeMsg('유형은 최소 1개는 남겨야 해요.');
+      toast('유형은 최소 1개는 남겨야 해요.');
+      return;
+    }
+    var fb = typeFallbackOf(id);
+    var moved = 0;
+    state.finds.forEach(function (f) { if (findKindOf(f) === id) { f.type = fb.id; moved++; } });
+    insightTypes = insightTypes.filter(function (x) { return x.id !== id; });
+    saveInsightTypes();
+    if (findKind === id) {
+      findKind = fb.id;
+      var sel = $('#findKind'); if (sel) sel.value = fb.id;
+    }
+    if (findTypeFilter === id) findTypeFilter = 'all';
+    typeDeleteId = null;
+    commit();
+    renderKindOptions();
+    syncFindKindUI();
+    renderTypeFilter();
+    renderTypePanel();
+    renderFinds();
+    typeMsg(moved ? '「' + t.name + '」을 삭제하고 기록 ' + moved + '건을 「' + fb.name + '」으로 옮겼어요.' : '「' + t.name + '」 유형을 삭제했어요.');
+    toast(moved ? '유형을 삭제하고 기록 ' + moved + '건을 옮겼어요.' : '유형을 삭제했어요.');
   }
   function folderTile(o) {
     var art = el('article', {
@@ -3255,13 +3548,14 @@
   }
   function findCard(f) {
     var kind = findKindOf(f);
+    var meta = typeMeta(kind);
     var item = el('article', { class: 'find-item', 'data-id': f.id, 'data-type': kind });
     if (editingFindId === f.id) return findEditor(f, item);
     var head = el('div', { class: 'find-head' });
     head.appendChild(el('span', { class: 'find-date', text: f.date }));
     head.appendChild(el('span', { class: 'find-folder-pill', title: '폴더: ' + folderNameOf(f), text: folderNameOf(f) }));
     var badge = kindBadge(kind); if (badge) head.appendChild(badge);
-    if (kind !== 'memo') head.appendChild(el('span', { class: 'find-state', 'data-s': f.status, text: f.status }));
+    if (meta.status && f.status) head.appendChild(el('span', { class: 'find-state', 'data-s': f.status, text: f.status }));
     item.appendChild(head);
     if (confirmingFindId === f.id) {
       var body0 = findBody(f) || f.title || '';
@@ -3313,11 +3607,12 @@
     return item;
   }
   function findEditor(f, item) {
+    var kindNow = findKindOf(f);
     var kindSel = el('select', { 'aria-label': '유형' });
-    Object.keys(FIND_KINDS).forEach(function (k) {
-      kindSel.appendChild(el('option', { value: k, text: FIND_KINDS[k] }));
+    insightTypes.forEach(function (t) {
+      kindSel.appendChild(el('option', { value: t.id, text: t.name }));
     });
-    kindSel.value = findKindOf(f);
+    kindSel.value = kindNow;
     var folderSel = el('select', { 'aria-label': '폴더' });
     folderSel.appendChild(el('option', { value: '', text: '미분류' }));
     state.findFolders.forEach(function (fo) {
@@ -3328,7 +3623,7 @@
     var bodyTa = el('textarea', { rows: '2', 'aria-label': '내용' }); bodyTa.value = findBody(f);
     var ur = el('input', { type: 'text', inputmode: 'url', autocomplete: 'url', spellcheck: 'false', 'aria-label': '링크' }); ur.value = f.url || '';
     var st = el('select', { 'aria-label': '상태' });
-    fillFindStatus(st, FIND_KIND_UI[findKindOf(f)].status, f.status);
+    fillFindStatus(st, typeMeta(kindNow).status, f.status);
     var ap = el('input', { type: 'text', maxlength: '120', 'aria-label': '바로 적용할 1가지' }); ap.value = f.apply || '';
     var dt = el('input', { type: 'date', 'aria-label': '날짜' }); dt.value = f.date;
     var src = null, ins = null;
@@ -3337,10 +3632,10 @@
     var urlField = el('label', { class: 'field' }, '링크 (선택)', ur);
     var statusField = el('label', { class: 'field' }, '상태', st);
     function syncEditorKind(cur) {
-      var k = FIND_KIND_UI[kindSel.value] ? kindSel.value : 'memo';
-      urlField.hidden = (k === 'memo');
-      statusField.hidden = (k === 'memo');
-      fillFindStatus(st, FIND_KIND_UI[k].status, cur);
+      var ui = typeMeta(resolveTypeId(kindSel.value) || insightTypes[0].id);
+      urlField.hidden = !ui.link;
+      statusField.hidden = !(ui.status && ui.status.length);
+      fillFindStatus(st, ui.status, cur);
     }
     syncEditorKind(f.status);
     kindSel.addEventListener('change', function () { syncEditorKind(null); });
@@ -3358,19 +3653,20 @@
     item.appendChild(el('div', { class: 'actions' },
       el('button', {
         type: 'button', class: 'btn small', onclick: function () {
-          var k = FIND_KIND_UI[kindSel.value] ? kindSel.value : 'memo';
+          var k = resolveTypeId(kindSel.value) || insightTypes[0].id;
+          var ui = typeMeta(k);
           var title = ti.value.trim(), body = bodyTa.value.trim();
-          if (k === 'memo') {
-            if (!body) { toast('오늘의 인사이트를 적어 주세요.'); bodyTa.focus(); return; }
-          } else if (!title) { toast('제목을 적어 주세요.'); ti.focus(); return; }
-          var raw = k === 'memo' ? '' : ur.value.trim();
-          var url = k === 'memo' ? '' : safeLink(raw);
-          if (k !== 'memo' && raw && !url) { toast(FIND_LINK_MSG); ur.focus(); return; }
+          if (ui.mode === 'doc') {
+            if (!title) { toast('제목을 적어 주세요.'); ti.focus(); return; }
+          } else if (!body) { toast('오늘의 인사이트를 적어 주세요.'); bodyTa.focus(); return; }
+          var raw = ui.link ? ur.value.trim() : '';
+          var url = ui.link ? safeLink(raw) : '';
+          if (ui.link && raw && !url) { toast(FIND_LINK_MSG); ur.focus(); return; }
           f.type = k; f.title = title; f.found = body; f.url = url;
           f.folderId = folderById(folderSel.value) ? folderSel.value : null;
           f.apply = ap.value.trim();
           if (!f.apply) { f.applied = false; f.appliedAt = null; }
-          f.status = k === 'memo' ? '수강중' : (st.value || (k === 'book' ? '읽는중' : '수강중'));
+          f.status = (ui.status && ui.status.length) ? (ui.status.indexOf(st.value) >= 0 ? st.value : ui.status[0]) : '';
           f.date = dt.value || f.date;
           if (src) f.source = src.value.trim();
           if (ins) f.insight = ins.value.trim();
@@ -3384,29 +3680,31 @@
   }
   function addFind(ev) {
     if (ev) ev.preventDefault();
-    var kind = FIND_KIND_UI[$('#findKind').value] ? $('#findKind').value : 'memo';
+    var kind = resolveTypeId($('#findKind').value) || insightTypes[0].id;
+    var ui = typeMeta(kind);
     var title = $('#findTitle').value.trim();
     var body = $('#findBody').value.trim();
     var msg = $('#findMsg');
     msg.textContent = '';
-    if (kind === 'memo') {
-      if (!body) { msg.textContent = '오늘의 인사이트를 적어 주세요.'; $('#findBody').focus(); return; }
-    } else if (!title) { msg.textContent = '제목을 적어 주세요.'; $('#findTitle').focus(); return; }
-    var raw = kind === 'memo' ? '' : $('#findUrl').value.trim();
-    var url = kind === 'memo' ? '' : safeLink(raw);
-    if (kind !== 'memo' && raw && !url) { msg.textContent = FIND_LINK_MSG; $('#findUrl').focus(); return; }
+    if (ui.mode === 'doc') {
+      if (!title) { msg.textContent = '제목을 적어 주세요.'; $('#findTitle').focus(); return; }
+    } else if (!body) { msg.textContent = '오늘의 인사이트를 적어 주세요.'; $('#findBody').focus(); return; }
+    var raw = ui.link ? $('#findUrl').value.trim() : '';
+    var url = ui.link ? safeLink(raw) : '';
+    if (ui.link && raw && !url) { msg.textContent = FIND_LINK_MSG; $('#findUrl').focus(); return; }
     var fid = $('#findFolder').value;
     fid = folderById(fid) ? fid : null;
     state.finds.push({
       id: uid(), type: kind, title: title, found: body, insight: '', source: '',
       url: url, tag: '', summary: '',
       apply: $('#findApply').value.trim(), applied: false, appliedAt: null,
-      status: kind === 'memo' ? '수강중' : ($('#findStatus').value || (kind === 'book' ? '읽는중' : '수강중')),
+      status: (ui.status && ui.status.length) ? ($('#findStatus').value || ui.status[0]) : '',
       folderId: fid,
       date: $('#findDate').value || dateKey(Date.now()), createdAt: Date.now()
     });
     $('#findTitle').value = ''; $('#findBody').value = ''; $('#findApply').value = '';
-    if (kind !== 'memo') { $('#findUrl').value = ''; fillFindStatus($('#findStatus'), FIND_KIND_UI[kind].status, null); }
+    if (ui.link) $('#findUrl').value = '';
+    if (ui.status && ui.status.length) fillFindStatus($('#findStatus'), ui.status, null);
     commit(); renderFinds();
     toast(fid ? '「' + folderById(fid).name + '」 폴더에 저장했어요.' : '인사이트에 저장했어요.');
   }
@@ -3833,6 +4131,14 @@
     $('#findDate').value = dateKey(Date.now());
     $('#findForm').addEventListener('submit', addFind);
     if ($('#findKind')) $('#findKind').addEventListener('change', syncFindKindUI);
+    if ($('#findKindManage')) $('#findKindManage').addEventListener('click', function () { toggleTypePanel(); });
+    if ($('#findTypeList')) $('#findTypeList').addEventListener('click', onTypeListClick);
+    if ($('#findTypeAdd')) $('#findTypeAdd').addEventListener('click', function () { addInsightType($('#findTypeNew') ? $('#findTypeNew').value : ''); });
+    if ($('#findTypeNew')) $('#findTypeNew').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      addInsightType($('#findTypeNew').value);
+    });
     if ($('#folderBoard')) $('#folderBoard').addEventListener('click', onFolderBoardClick);
     if ($('#folderBoard')) $('#folderBoard').addEventListener('keydown', function (ev) {
       if (ev.key !== 'Enter' && ev.key !== 'Escape') return;
@@ -3854,6 +4160,8 @@
       });
       renderFinds();
     });
+    renderKindOptions();
+    renderTypeFilter();
     renderFolderOptions();
     syncFindKindUI();
 
