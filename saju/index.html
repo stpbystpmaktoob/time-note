@@ -924,7 +924,7 @@
   }
 
   .toast{
-    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;max-width:calc(100% - 28px);
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:210;max-width:calc(100% - 28px);
     background:linear-gradient(135deg,var(--tn-MN856),var(--tn-AN760));color:#fff;padding:13px 18px;border-radius:16px;
     font-size:14px;line-height:1.45;box-shadow:0 18px 34px -18px rgba(var(--ink-rgb),.7);font-weight:600;
   }
@@ -952,7 +952,10 @@
 .dm-vs-field > input:focus{background:#fff;border-color:var(--tn-AC588);box-shadow:var(--ring);outline:0}
 .dm-vs-go{white-space:nowrap}
 @media (max-width:760px){
-.dm-vstrip{grid-template-columns:1fr;gap:10px}
+.dm-vstrip{grid-template-columns:1fr;gap:8px;padding:11px 12px}
+.dm-vs-field{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.dm-vs-field > span{min-width:56px;font-size:10.5px;letter-spacing:.05em;white-space:nowrap}
+.dm-vs-field > input{min-height:42px;padding:8px 11px;font-size:15px}
 .dm-vs-go{width:100%}
 }
 .dm-view-toggle{
@@ -980,7 +983,7 @@
   }
 .dm-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .dm-confirm{
-    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:200;
     width:min(540px,calc(100% - 28px));margin:0;padding:16px 18px;
     border:1px solid #FBD5DB;background:#FFF7F8;border-radius:18px;
     box-shadow:0 24px 52px -20px rgba(var(--ink-rgb),.45);
@@ -1428,34 +1431,107 @@
     .sched-row.in-group .btn{min-height:44px;padding:5px 7px;font-size:12px}
   }
 
-  /* ---------- 만다라트 보관함 ---------- */
-  .dm-arch-tip{margin:0 0 12px}
-  .dm-arch-actions{margin:0 0 4px}
-  .dm-arch-form{margin:12px 0 4px;padding:12px 13px;border:1px dashed var(--tn-IN045);border-radius:16px;background:var(--card-soft)}
-  .dm-arch-form .field{margin-bottom:10px}
-  .dm-arch-form input[type="text"]{
-    display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;
-    margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;
+  /* ---------- 만다라트 보관함 · 1줄 액션 바 ---------- */
+  .dm-bar{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+    margin:10px 0 14px;padding:7px;border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(180deg,#fff,var(--tn-AC986));box-shadow:var(--sh-xs);
   }
-  .dm-arch-list{display:grid;gap:10px;margin-top:12px;max-height:min(56vh,460px);overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .dm-arch-empty{margin:0}
-  .dm-arch-item{
-    padding:12px 13px;border:1px solid var(--line-2);border-radius:16px;background:var(--card);
-    box-shadow:var(--sh-xs);
+  .dm-bar-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:0;
+    padding:8px 8px;border:1px solid transparent;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+    transition:background .16s,border-color .16s,box-shadow .16s,transform .08s;
   }
-  .dm-arch-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .dm-arch-name{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-  .dm-arch-when{font-size:11px;font-weight:700;color:var(--faint);white-space:nowrap}
-  .dm-arch-goal{margin:6px 0 10px;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-  .dm-arch-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .dm-arch-fill{
-    display:inline-flex;align-items:baseline;gap:2px;padding:4px 10px;border-radius:999px;
-    background:var(--tn-AC944);border:1px solid var(--tn-IN045);color:var(--aqua-deep);
+  .dm-bar-btn svg{width:15px;height:15px;flex:none}
+  .dm-bar-btn:active{transform:translateY(1px)}
+  .dm-bar-open{background:var(--tn-AC944);border-color:var(--tn-IN045);color:var(--aqua-deep)}
+  .dm-bar-open:hover{background:var(--tn-AC922);border-color:var(--tn-AC726)}
+  .dm-bar-save{
+    color:#fff;background:linear-gradient(135deg,var(--aqua),var(--sky));
+    box-shadow:0 10px 18px -14px rgba(var(--sky-rgb),.95);
   }
-  .dm-arch-fill b{font-size:12px;font-weight:800}
-  .dm-arch-fill i{font-size:10.5px;font-style:normal;font-weight:800;opacity:.8}
-  .dm-arch-btns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-  .dm-arch-btns .btn{min-height:40px;padding:6px 11px;font-size:12.5px}
+  .dm-bar-save:hover{box-shadow:0 12px 22px -14px rgba(var(--sky-rgb),.95)}
+  .dm-bar-new{background:var(--card);border-color:var(--line);color:var(--ink-2);box-shadow:var(--sh-xs)}
+  .dm-bar-new:hover{border-color:var(--tn-AC726);color:var(--aqua-deep);background:var(--tn-AC951)}
+  @media (max-width:380px){
+    .dm-bar{gap:5px;padding:6px}
+    .dm-bar-btn{font-size:12px;gap:3px;padding:8px 5px}
+    .dm-bar-btn svg{display:none}
+  }
+  @media (min-width:761px){
+    .dm-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 10px}
+    .dm-bar-btn{padding:8px 18px;font-size:13.5px}
+    .dm-bar-open{min-width:136px}
+  }
+
+  /* ---------- 만다라트 보관함 · 모달 (2열 책장) ---------- */
+  .dm-arch-dialog{width:min(640px,100%);padding:16px 16px 18px}
+  .dm-arch-head{display:flex;align-items:center;gap:11px;margin:0 0 14px}
+  .dm-arch-mark{
+    display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;
+    border-radius:13px;background:linear-gradient(135deg,var(--aqua),var(--mint));color:#fff;
+    box-shadow:0 12px 20px -14px rgba(var(--aqua-rgb),.95);
+  }
+  .dm-arch-mark svg{width:21px;height:21px}
+  .dm-arch-head-txt{flex:1;min-width:0}
+  .dm-arch-head-txt h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .dm-arch-head-txt p{margin:2px 0 0;font-size:12px;font-weight:700;color:var(--faint);letter-spacing:-.01em}
+  .dm-arch-x{
+    display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;
+    border:1px solid var(--line);border-radius:13px;background:var(--card-soft);color:var(--muted);cursor:pointer;
+    transition:background .16s,color .16s,border-color .16s;
+  }
+  .dm-arch-x svg{width:17px;height:17px}
+  .dm-arch-x:hover{background:var(--tn-AC951);border-color:var(--tn-AC726);color:var(--aqua-deep)}
+  .dm-arch-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  @media (min-width:600px){.dm-arch-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .dm-ac{
+    position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;
+    padding:11px 12px 11px 11px;border:1px solid var(--line);border-radius:16px;background:var(--card);
+    box-shadow:var(--sh-xs);transition:border-color .16s,box-shadow .16s,transform .12s;
+  }
+  .dm-ac:hover{border-color:var(--tn-AC726);box-shadow:var(--sh-sm)}
+  .dm-ac.editing{grid-template-columns:minmax(0,1fr)}
+  .dm-ac-year{
+    display:flex;align-items:center;justify-content:center;width:46px;height:46px;flex:none;
+    border-radius:13px;border:1px solid var(--tn-IN045);background:var(--tn-AC944);
+    color:var(--aqua-deep);font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .dm-ac-body{display:grid;gap:6px;min-width:0}
+  .dm-ac-name{
+    margin:0;font-size:13.5px;font-weight:800;line-height:1.35;color:var(--ink);letter-spacing:-.02em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .dm-ac-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--faint)}
+  .dm-ac-fill{
+    padding:2px 8px;border-radius:999px;background:var(--tn-AC944);border:1px solid var(--tn-IN045);
+    color:var(--aqua-deep);font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .dm-ac-fill.full{background:var(--mint-soft);border-color:var(--tn-MC707);color:#047857}
+  .dm-ac-acts{display:flex;align-items:center;gap:6px}
+  .dm-ac-acts .btn{min-height:44px;padding:0 12px;font-size:12.5px;border-radius:11px}
+  .dm-ac-open{
+    flex:1 1 auto;max-width:112px;font-weight:800;
+    background:var(--tn-AC944);border-color:var(--tn-IN045);color:var(--aqua-deep);box-shadow:none;
+  }
+  .dm-ac-open:hover{background:var(--tn-AC917);border-color:var(--tn-AC726)}
+  .dm-ac-icon{width:44px;padding:0!important;flex:none}
+  .dm-ac-icon svg{width:16px;height:16px}
+  .dm-arch-empty{
+    grid-column:1/-1;display:grid;justify-items:center;gap:4px;margin:0;padding:26px 16px 24px;
+    border:1px dashed var(--tn-IN045);border-radius:16px;background:var(--card-soft);text-align:center;
+  }
+  .dm-arch-empty-ico{
+    display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-bottom:4px;
+    border-radius:14px;background:var(--tn-AC944);color:var(--aqua);
+  }
+  .dm-arch-empty-ico svg{width:23px;height:23px}
+  .dm-arch-empty b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .dm-arch-empty-cta{margin-top:12px;padding:0 18px}
+  .dm-arch-empty-sub{font-size:12px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
   .dm-arch-edit{display:grid;gap:8px}
   .dm-arch-edit-label{font-size:11.5px;font-weight:800;color:var(--ink-2)}
   .dm-arch-edit input[type="text"]{
@@ -1463,6 +1539,23 @@
     padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;
   }
   .dm-arch-edit-btns{display:flex;gap:8px}
+
+  /* ---------- 보관함에 저장 모달 ---------- */
+  .dm-save-dialog{width:min(440px,100%)}
+  .dm-save-preview{
+    display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;
+    border:1px solid var(--tn-IN045);border-radius:14px;background:var(--tn-AC944);
+  }
+  .dm-save-preview b{flex:none;font-size:11.5px;font-weight:800;color:var(--aqua-deep);white-space:nowrap}
+  .dm-save-preview span{min-width:0;font-size:12px;font-weight:700;color:var(--ink-2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dm-arch-form{margin:0}
+  .dm-arch-form .hint{margin:0 0 12px;line-height:1.5}
+  .dm-arch-form input[type="text"]{
+    display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;
+    margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;
+  }
+  .dm-arch-form input[type="text"]:focus{border-color:var(--tn-AC588);box-shadow:var(--ring);outline:0}
 
   /* ---------- 사용법 모달 ---------- */
   .tn-help{width:min(620px,100%)}
@@ -2594,6 +2687,21 @@
 
     <!-- ================= 만다라트 ================= -->
 <section id="tab-mandala" role="tabpanel" aria-label="만다라트" hidden>
+        <div class="dm-bar" id="dm-archCard" role="group" aria-label="만다라트 보관함">
+          <button type="button" class="dm-bar-btn dm-bar-open" id="dm-archOpenBtn" aria-haspopup="dialog" aria-controls="dm-archModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z"/><path d="M4 12.6 12 17.1l8-4.5"/><path d="M4 16.7 12 21.2l8-4.5"/></svg>
+            <span id="dm-archBarLabel">보관함 (0)</span>
+          </button>
+          <button type="button" class="dm-bar-btn dm-bar-save" id="dm-archSaveBtn" aria-haspopup="dialog" aria-controls="dm-saveModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h9.4L19 8.6v10.9H5.5z"/><path d="M9 4.5v4.6h5.6V4.5"/><path d="M8.6 19.5v-5.4h6.8v5.4"/></svg>
+            보관함에 저장
+          </button>
+          <button type="button" class="dm-bar-btn dm-bar-new" id="dm-archNewBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+            새 판
+          </button>
+        </div>
+
         <div class="card dm-vstrip">
           <label class="dm-vs-field">
             <span>제목</span>
@@ -2604,28 +2712,6 @@
             <input id="dm-visionInput" data-bind="vision" type="text" maxlength="90" placeholder="예: 매일 조금씩, 끝까지 해내는 한 해" autocomplete="off">
           </label>
           <button type="button" class="btn small ghost dm-vs-go" id="dm-goBoard">드림보드 열기</button>
-        </div>
-
-        <div class="card dm-arch" id="dm-archCard">
-          <div class="card-head">
-            <h2 class="card-title">만다라트 보관함</h2>
-            <span class="hint" id="dm-archCount">저장 0판</span>
-          </div>
-          <p class="hint dm-arch-tip">마음에 든 판은 이름을 붙여 저장해 두고, 내년에 다시 꺼내 이어 쓰세요. 만년 다이어리처럼 쌓여요.</p>
-          <div class="actions dm-arch-actions">
-            <button type="button" class="btn" id="dm-archSaveBtn">보관함에 저장</button>
-            <button type="button" class="btn ghost" id="dm-archNewBtn">새 판 시작</button>
-          </div>
-          <form class="dm-arch-form" id="dm-archForm" hidden>
-            <label class="field">보관 이름
-              <input id="dm-archTitle" type="text" maxlength="40" autocomplete="off" placeholder="예: 2027 정미년 만다라트">
-            </label>
-            <div class="actions">
-              <button type="submit" class="btn small" id="dm-archSaveOk">저장</button>
-              <button type="button" class="btn small ghost" id="dm-archSaveCancel">취소</button>
-            </div>
-          </form>
-          <div class="dm-arch-list" id="dm-archList"></div>
         </div>
 
         <div class="card" id="dm-cardBoard">
@@ -2800,7 +2886,7 @@
           <li><b>타임노트</b> — 쓰는 카테고리를 눌러 바로 시작하고, 일시정지·완료로 하루를 기록해요. 고정 일정은 요일별로 묶여 있고 <em>접기</em>로 짧게 볼 수 있어요.</li>
           <li><b>실행 카드</b> — 해야 할 일을 카드로 만들고, 완료하거나 <em>진행 중으로 되돌리기</em>로 관리해요.</li>
           <li><b>인사이트</b> — 배움·메모·강의를 내가 만든 카테고리로 나눠 모아요. <em>관리</em>에서 카테고리를 추가·이름 변경·삭제할 수 있어요.</li>
-          <li><b>만다라트</b> — 81칸 목표표를 채우고, <b>만다라트 보관함</b>에 연도·주제별로 저장해 두었다가 다시 꺼내 이어 써요.</li>
+          <li><b>만다라트</b> — 81칸 목표표를 채우고, 위쪽 <em>보관함</em> 바로 <b>만다라트 보관함</b>을 열어 연도·주제별로 저장해 두었다가 다시 꺼내 이어 써요.</li>
           <li><b>드림보드</b> — 꿈꾸는 사진과 문구를 모으고, 콜라주·휴대폰 배경화면으로 저장해요.</li>
         </ul>
       </section>
@@ -2865,6 +2951,48 @@
           <button type="button" class="btn ghost" id="themeReset">기본 색으로 되돌리기</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="tn-modal" id="dm-archModal" hidden>
+    <button type="button" class="tn-back" id="dm-archBack" aria-label="만다라트 보관함 닫기"></button>
+    <div class="tn-dialog dm-arch-dialog" role="dialog" aria-modal="true" aria-labelledby="dmArchHeading">
+      <div class="dm-arch-head">
+        <span class="dm-arch-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z"/><path d="M4 12.6 12 17.1l8-4.5"/><path d="M4 16.7 12 21.2l8-4.5"/></svg>
+        </span>
+        <div class="dm-arch-head-txt">
+          <h2 id="dmArchHeading">만다라트 보관함</h2>
+          <p id="dm-archCount">저장 0판</p>
+        </div>
+        <button type="button" class="dm-arch-x" id="dm-archClose" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dm-arch-list" id="dm-archList"></div>
+    </div>
+  </div>
+
+  <div class="tn-modal" id="dm-saveModal" hidden>
+    <button type="button" class="tn-back" id="dm-saveBack" aria-label="보관함에 저장 창 닫기"></button>
+    <div class="tn-dialog dm-save-dialog" role="dialog" aria-modal="true" aria-labelledby="dmSaveHeading">
+      <div class="tn-dialog-head">
+        <h2 id="dmSaveHeading">보관함에 저장</h2>
+      </div>
+      <div class="dm-save-preview">
+        <b id="dm-saveFill">0/81칸</b>
+        <span id="dm-saveCenter">중심 목표 · 아직 비어 있음</span>
+      </div>
+      <form class="dm-arch-form" id="dm-archForm">
+        <p class="hint">지금 판을 이 이름으로 보관함에 남겨요. 이름은 언제든 바꿀 수 있어요.</p>
+        <label class="field">보관 이름
+          <input id="dm-archTitle" type="text" maxlength="40" autocomplete="off" placeholder="예: 2027 정미년 만다라트">
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn" id="dm-archSaveOk">저장</button>
+          <button type="button" class="btn ghost" id="dm-archSaveCancel">취소</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -5401,20 +5529,67 @@
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
+  /* 보관함 아이콘 (한 곳에서 관리) */
+  var ARCH_ICON = {
+    stack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z"/><path d="M4 12.6 12 17.1l8-4.5"/><path d="M4 16.7 12 21.2l8-4.5"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.2 2.2 0 0 0-3.1-3.1L5 16.9V20Z"/><path d="M14.8 6.8l2.4 2.4"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9.5 7V4.6h5V7"/><path d="M6.8 7l.9 12.4h8.6L17.2 7"/><path d="M10.4 10.8v5.6M13.6 10.8v5.6"/></svg>'
+  };
+  function iconNode(name) {
+    var s = document.createElement('span');
+    s.innerHTML = ARCH_ICON[name] || '';
+    return s.firstChild || document.createTextNode('');
+  }
+  /* 추천 이름: 목표·제목에 이미 연도가 있으면 앞에 연도를 또 붙이지 않는다 (18자 안팎). */
   function suggestArchiveTitle() {
     var y = new Date().getFullYear();
     var center = String((state.cells && state.cells[40]) || '').replace(/\s+/g, ' ').trim();
-    var base = center || String(state.title || '').replace(/\d{4}\s*/, '').replace(/만다라트/i, '').trim() || '나의 만다라트';
-    if (base.length > 24) base = base.slice(0, 24) + '…';
-    return (y + ' ' + base).replace(/\s+/g, ' ').slice(0, 40);
+    var raw = center || String(state.title || '').replace(/만다라트/gi, '').replace(/\s+/g, ' ').trim();
+    raw = raw.replace(/^[\s·,\-–—:|]+|[\s·,\-–—:|]+$/g, '');
+    if (!raw) return y + ' 만다라트';
+    var hasYear = /(?:19|20)\d{2}/.test(raw);
+    var base = raw;
+    if (base.length > 18) base = base.slice(0, 17).replace(/[\s·,\-–—:|]+$/, '') + '…';
+    return ((hasYear ? '' : y + ' ') + base).replace(/\s+/g, ' ').trim().slice(0, 40);
   }
+  /* ---------- 모달 열기·닫기 ---------- */
   function openArchiveForm() {
-    var f = $('#dm-archForm');
-    if (!f) return;
-    f.hidden = false;
+    var m = $('#dm-saveModal');
+    if (!m) return;
     var inp = $('#dm-archTitle');
-    if (inp && !inp.value) inp.value = suggestArchiveTitle();
+    if (inp) inp.value = suggestArchiveTitle();
+    var fill = $('#dm-saveFill'), center = $('#dm-saveCenter');
+    if (fill) fill.textContent = countFilled() + '/81칸';
+    if (center) {
+      center.textContent = '중심 목표 · ' + (String((state.cells && state.cells[40]) || '').trim() || '아직 비어 있음');
+    }
+    m.hidden = false;
     if (inp) { try { inp.focus(); inp.select(); } catch (e) { /* 무시 */ } }
+  }
+  function closeArchiveForm() {
+    var m = $('#dm-saveModal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    var b = $('#dm-archSaveBtn');
+    if (b) { try { b.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function openArchive() {
+    var m = $('#dm-archModal');
+    if (!m) return;
+    archiveEditId = null;
+    renderArchive();
+    m.hidden = false;
+    var x = $('#dm-archClose');
+    if (x) { try { x.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function closeArchive() {
+    var m = $('#dm-archModal');
+    if (!m || m.hidden) return;
+    archiveEditId = null;
+    m.hidden = true;
+    var b = $('#dm-archOpenBtn');
+    if (b) { try { b.focus(); } catch (e) { /* 무시 */ } }
+    renderArchive();
   }
   function archiveSnapshotItem(title) {
     return {
@@ -5432,7 +5607,8 @@
     if (!hasData()) return null;
     var list = loadArchive();
     var name = suggestArchiveTitle();
-    var item = archiveSnapshotItem(name + ' · ' + reason + ' 자동 보관');
+    var tag = ' · ' + reason + ' 자동 보관';
+    var item = archiveSnapshotItem(name.slice(0, Math.max(8, 40 - tag.length)) + tag);
     list.unshift(item);
     if (list.length > 60) list = list.slice(0, 60);
     if (!saveArchiveList(list)) return null;
@@ -5445,51 +5621,64 @@
     list.unshift(archiveSnapshotItem(name));
     if (list.length > 60) list = list.slice(0, 60);
     if (!saveArchiveList(list)) return;
-    var f = $('#dm-archForm');
-    if (f) f.hidden = true;
+    closeArchiveForm();
     renderArchive();
     toast('「' + name + '」을 보관함에 저장했어요');
   }
   function renderArchive() {
     var box = $('#dm-archList');
-    if (!box) return;
     var list = loadArchive();
     var cnt = $('#dm-archCount');
     if (cnt) cnt.textContent = '저장 ' + list.length + '판';
+    var bar = $('#dm-archBarLabel');
+    if (bar) bar.textContent = '보관함 (' + list.length + ')';
+    if (!box) return;
     box.textContent = '';
     if (!list.length) {
-      box.appendChild(mk('p', { class: 'empty dm-arch-empty', text: '아직 저장한 판이 없어요. 지금 만다라트를 「보관함에 저장」으로 남겨 보세요.' }));
+      var empty = mk('div', { class: 'empty dm-arch-empty' });
+      empty.innerHTML = '<span class="dm-arch-empty-ico">' + ARCH_ICON.stack + '</span>' +
+        '<b>아직 저장한 판이 없어요</b>' +
+        '<span class="dm-arch-empty-sub">마음에 든 판을 이름 붙여 두면 여기에 차곡차곡 쌓여요.</span>' +
+        '<button type="button" class="btn small dm-arch-empty-cta" data-arch-save-now="1">지금 판 저장</button>';
+      box.appendChild(empty);
       return;
     }
     list.forEach(function (item) {
-      var art = mk('article', { class: 'dm-arch-item', 'data-id': item.id });
+      var art = mk('article', { class: 'dm-ac', 'data-id': item.id });
       if (archiveEditId === item.id) {
-        var box2 = mk('div', { class: 'dm-arch-edit' });
-        box2.appendChild(mk('span', { class: 'dm-arch-edit-label', text: '보관 이름 바꾸기' }));
-        box2.appendChild(mk('input', { type: 'text', maxlength: '40', 'aria-label': '보관 이름', value: item.title }));
-        box2.appendChild(mk('div', { class: 'dm-arch-edit-btns' },
+        art.className = 'dm-ac editing';
+        var edit = mk('div', { class: 'dm-arch-edit' });
+        edit.appendChild(mk('span', { class: 'dm-arch-edit-label', text: '보관 이름 바꾸기' }));
+        edit.appendChild(mk('input', { type: 'text', maxlength: '40', 'aria-label': '보관 이름', value: item.title }));
+        edit.appendChild(mk('div', { class: 'dm-arch-edit-btns' },
           mk('button', { type: 'button', class: 'btn small', 'data-arch-save': item.id }, '저장'),
           mk('button', { type: 'button', class: 'btn small ghost', 'data-arch-cancel': '1' }, '취소')
         ));
-        art.appendChild(box2);
+        art.appendChild(edit);
         box.appendChild(art);
         return;
       }
-      var center = String(item.cells[40] || '').trim();
-      var top = mk('div', { class: 'dm-arch-top' });
-      top.appendChild(mk('h3', { class: 'dm-arch-name', text: item.title }));
-      top.appendChild(mk('span', { class: 'dm-arch-when', text: archiveDateText(item.savedAt) }));
-      art.appendChild(top);
-      art.appendChild(mk('p', { class: 'dm-arch-goal', text: '중심 목표 · ' + (center || '아직 비어 있음') }));
-      var foot = mk('div', { class: 'dm-arch-foot' });
-      foot.appendChild(mk('span', { class: 'dm-arch-fill' },
-        mk('b', { text: archiveCount(item) + '/81' }), mk('i', { text: '칸' })));
-      foot.appendChild(mk('div', { class: 'dm-arch-btns' },
-        mk('button', { type: 'button', class: 'btn small', 'data-arch-load': item.id }, '불러오기'),
-        mk('button', { type: 'button', class: 'btn small ghost', 'data-arch-edit': item.id }, '이름 수정'),
-        mk('button', { type: 'button', class: 'btn small danger', 'data-arch-del': item.id }, '삭제')
-      ));
-      art.appendChild(foot);
+      var filled = archiveCount(item);
+      var ym = String(item.title).match(/(?:19|20)\d{2}/);
+      var year = ym ? ym[0] : String(new Date(item.savedAt).getFullYear());
+      art.appendChild(mk('span', { class: 'dm-ac-year' }, mk('b', { text: year })));
+      var body = mk('div', { class: 'dm-ac-body' });
+      body.appendChild(mk('h3', { class: 'dm-ac-name', text: item.title, title: item.title }));
+      var meta = mk('div', { class: 'dm-ac-meta' });
+      meta.appendChild(mk('span', { class: 'dm-ac-fill' + (filled >= 81 ? ' full' : '') },
+        mk('b', { text: filled + '/81' }), ' 칸'));
+      meta.appendChild(mk('span', { text: archiveDateText(item.savedAt) }));
+      body.appendChild(meta);
+      var acts = mk('div', { class: 'dm-ac-acts' });
+      acts.appendChild(mk('button', { type: 'button', class: 'btn small dm-ac-open', 'data-arch-load': item.id }, '열기'));
+      var editBtn = mk('button', { type: 'button', class: 'btn small ghost dm-ac-icon', 'data-arch-edit': item.id, 'aria-label': '이름 수정', title: '이름 수정' });
+      editBtn.appendChild(iconNode('pencil'));
+      acts.appendChild(editBtn);
+      var delBtn = mk('button', { type: 'button', class: 'btn small danger dm-ac-icon', 'data-arch-del': item.id, 'aria-label': '삭제', title: '삭제' });
+      delBtn.appendChild(iconNode('trash'));
+      acts.appendChild(delBtn);
+      body.appendChild(acts);
+      art.appendChild(body);
       box.appendChild(art);
     });
   }
@@ -5510,6 +5699,7 @@
     renderAll();
     save(true);
     renderArchive();
+    closeArchive();
     toast(stashed ? '「' + item.title + '」을 불러왔어요. 이전 판은 보관함에 자동 보관했어요'
       : '「' + item.title + '」을 불러왔어요');
   }
@@ -5557,6 +5747,7 @@
   function onArchiveClick(ev) {
     var t = ev.target, b;
     if (!t || !t.closest) return;
+    if (t.closest('[data-arch-save-now]')) { openArchiveForm(); return; }
     if ((b = t.closest('[data-arch-load]'))) { loadFromArchive(b.getAttribute('data-arch-load')); return; }
     if ((b = t.closest('[data-arch-edit]'))) {
       archiveEditId = b.getAttribute('data-arch-edit');
@@ -7215,21 +7406,34 @@
     $$('[data-act="wallBoard"]').forEach(function (b) {
       b.addEventListener('click', function () { savePng('wallBoard'); });
     });
+    $('#dm-archOpenBtn').addEventListener('click', openArchive);
     $('#dm-archSaveBtn').addEventListener('click', openArchiveForm);
     $('#dm-archNewBtn').addEventListener('click', startNewBoard);
+    var archX = $('#dm-archClose'), archBack = $('#dm-archBack');
+    if (archX) archX.addEventListener('click', closeArchive);
+    if (archBack) archBack.addEventListener('click', closeArchive);
+    var saveBack = $('#dm-saveBack');
+    if (saveBack) saveBack.addEventListener('click', closeArchiveForm);
     $('#dm-archForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       saveToArchive($('#dm-archTitle').value);
     });
-    $('#dm-archSaveCancel').addEventListener('click', function () { $('#dm-archForm').hidden = true; });
+    $('#dm-archSaveCancel').addEventListener('click', closeArchiveForm);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var sm = $('#dm-saveModal'), am = $('#dm-archModal');
+      if (sm && !sm.hidden) { closeArchiveForm(); return; }
+      if (am && !am.hidden) closeArchive();
+    });
     $('#dm-archList').addEventListener('click', onArchiveClick);
     $('#dm-archList').addEventListener('keydown', function (ev) {
       if (ev.key !== 'Enter' && ev.key !== 'Escape') return;
       var row = ev.target.closest && ev.target.closest('.dm-arch-edit');
       if (!row) return;
       ev.preventDefault();
+      ev.stopPropagation();
       if (ev.key === 'Escape') { archiveEditId = null; renderArchive(); return; }
-      var item = row.closest('.dm-arch-item');
+      var item = row.closest('.dm-ac');
       if (item) renameArchive(item.getAttribute('data-id'), ev.target.value);
     });
     $('#dm-jsonExport').addEventListener('click', goExport);
