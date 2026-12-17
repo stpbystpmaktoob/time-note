@@ -7916,7 +7916,9 @@
         var note = $('#vbStageNote');
         if (note) {
           var n = vbPhotos().length;
-          note.textContent = (n ? '사진 ' + n + '장' : '사진 없이도 괜찮아요') + ' · ' + VB.style(c.style).name + ' · ' + c.ratio;
+          var used = Math.min(n, 16);
+          note.textContent = (n ? '사진 ' + used + '장' + (n > 16 ? ' (앞 16장)' : '') : '사진 없이도 괜찮아요')
+            + ' · ' + VB.style(c.style).name + ' · ' + c.ratio;
         }
       });
     } catch (e) {
