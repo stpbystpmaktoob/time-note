@@ -688,6 +688,63 @@
   .find-item .actions{margin-top:auto;padding-top:6px}
   .find-item .btn.small{font-size:13.5px}
 
+  /* ---------- 인사이트 · 유튜브/강의 기록 ---------- */
+  .find-type{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .find-type-btn{
+    flex:1 1 140px;min-height:46px;padding:10px 14px;border-radius:13px;border:1px solid var(--line);
+    background:var(--card-soft);color:var(--ink-2);font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    cursor:pointer;box-shadow:var(--sh-xs);
+    transition:background .16s,border-color .16s,color .16s,box-shadow .16s;
+  }
+  .find-type-btn:hover{border-color:var(--tn-AC726);background:var(--tn-AC960);color:var(--aqua-deep)}
+  .find-type-btn.on{background:linear-gradient(135deg,var(--aqua),var(--sky));border-color:transparent;color:#fff;box-shadow:0 10px 20px -14px rgba(var(--sky-rgb),.95)}
+  .lec-field{margin:0 0 13px}
+  .lec-label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;margin-bottom:7px}
+  .lec-tags{display:flex;gap:7px;flex-wrap:wrap}
+  .lec-row{display:flex;gap:12px;flex-wrap:wrap}
+  .lec-row > label.field{flex:1 1 150px;margin-bottom:13px}
+  .find-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .fs-badge{
+    display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;
+    background:linear-gradient(135deg,var(--tn-AC944),var(--tn-MC961));border:1px solid var(--tn-AC826);
+    color:var(--aqua-deep);font-size:13px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  }
+  .fs-memo{font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .find-filters{margin:0}
+  .find-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .find-tag{
+    font-size:11px;font-weight:800;letter-spacing:-.01em;padding:3px 9px;border-radius:999px;
+    background:var(--mint-soft);border:1px solid var(--tn-MC707);color:var(--tn-MN420);
+  }
+  .find-tag[data-tag="유튜브"]{background:var(--coral-soft);border-color:#FBD5DB;color:#E11D48}
+  .find-state{
+    margin-left:auto;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
+    background:var(--tn-AC944);border:1px solid var(--tn-IN045);color:var(--aqua-deep);
+  }
+  .find-state[data-s="완강"]{background:var(--mint-soft);border-color:var(--tn-MC707);color:var(--tn-MN420)}
+  .find-title{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.4;word-break:break-word}
+  .find-open{
+    display:inline-flex;align-items:center;gap:5px;min-height:40px;margin:0 0 11px;padding:8px 13px;
+    border-radius:11px;border:1px solid var(--tn-IN045);background:var(--tn-AC944);color:var(--aqua-deep);
+    font-size:13px;font-weight:800;letter-spacing:-.01em;text-decoration:none;word-break:break-all;
+  }
+  .find-open:hover{background:var(--tn-AC960);border-color:var(--tn-AC726)}
+  .lec-summary{margin:0 0 12px}
+  .find-apply{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--card-soft);border:1px dashed var(--tn-IN045)}
+  .find-apply.done{background:var(--mint-soft);border-color:var(--tn-MC707);border-style:solid}
+  .find-apply-label{display:block;font-size:10.5px;font-weight:800;color:var(--aqua-deep);letter-spacing:.02em;margin-bottom:4px}
+  .find-apply-text{margin:0 0 9px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;word-break:break-word}
+  .find-apply.done .find-apply-text{color:var(--muted);text-decoration:line-through}
+  .find-check{
+    min-height:40px;padding:7px 13px;border-radius:11px;border:1px solid var(--tn-IN042);background:var(--card);
+    color:var(--aqua-deep);font-size:13px;font-weight:800;cursor:pointer;box-shadow:var(--sh-xs);
+    transition:background .16s,border-color .16s,color .16s;
+  }
+  .find-check:hover{background:var(--tn-AC951);border-color:var(--tn-AC726)}
+  .find-check[aria-pressed="true"]{background:linear-gradient(135deg,var(--mint),var(--aqua));border-color:transparent;color:#fff}
+  .find-item.is-lecture{border-left:3px solid var(--tn-AC826)}
+  .find-item .lec-row > label.field{font-size:12px}
+
   /* ---------- settings ---------- */
   .settings-grid{display:grid;gap:22px}
   @media (min-width:860px){.settings-grid{grid-template-columns:1fr 1fr;gap:26px}}
@@ -730,6 +787,17 @@
     #findForm > label:nth-of-type(3){grid-column:2;grid-row:2}
     #findForm > .actions{grid-column:1/-1;grid-row:3;margin-top:10px}
     #findForm label.field{margin-bottom:8px}
+
+    #lectureForm{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+    #lectureForm > label.field:nth-of-type(1){grid-column:1;grid-row:1}
+    #lectureForm > label.field:nth-of-type(2){grid-column:2;grid-row:1}
+    #lectureForm > .lec-field{grid-column:1/-1;grid-row:2}
+    #lectureForm > label.field:nth-of-type(3){grid-column:1/-1;grid-row:3}
+    #lectureForm > label.field:nth-of-type(4){grid-column:1/-1;grid-row:4}
+    #lectureForm > .lec-row{grid-column:1/-1;grid-row:5}
+    #lectureForm > .lec-row > label.field{flex:1 1 0;margin-bottom:8px}
+    #lectureForm > .actions{grid-column:1/-1;grid-row:6;margin-top:10px}
+    #lectureForm label.field{margin-bottom:8px}
   }
 
   /* ---------- mobile header ---------- */
@@ -1536,7 +1604,13 @@
     <!-- ================= 인사이트 ================= -->
     <section id="tab-found" hidden>
       <div class="card">
-        <div class="card-head"><h2 class="card-title">오늘의 인사이트</h2><span class="hint">새로 알게 된 것과 내 것으로 만든 생각을 따로 적습니다.</span></div>
+        <div class="card-head"><h2 class="card-title">오늘의 인사이트</h2><span class="hint">새로 알게 된 것과, 들은 강의에서 바로 쓸 한 가지를 남깁니다.</span></div>
+
+        <div class="find-type" id="findType" role="group" aria-label="기록 유형">
+          <button type="button" class="find-type-btn on" data-find-type="memo" aria-pressed="true">일반 메모</button>
+          <button type="button" class="find-type-btn" data-find-type="lecture" aria-pressed="false">유튜브·강의</button>
+        </div>
+
         <form id="findForm">
           <label class="field">출처<input id="findSource" type="text" placeholder="링크, 책, 영상, 만난 사람"></label>
           <label class="field">오늘의 인사이트<textarea id="findFound" rows="2" placeholder="새로 알게 된 것"></textarea></label>
@@ -1547,8 +1621,42 @@
             <span class="hint" id="findMsg"></span>
           </div>
         </form>
+
+        <form id="lectureForm" hidden>
+          <label class="field">강의 제목<input id="lecTitle" type="text" maxlength="80" placeholder="예: 하루 15분 글쓰기 루틴"></label>
+          <label class="field">유튜브·강의 링크 (선택)<input id="lecUrl" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://..."></label>
+          <div class="lec-field">
+            <span class="lec-label" id="lecTagLabel">출처 태그</span>
+            <div class="lec-tags" id="lecTags" role="group" aria-labelledby="lecTagLabel">
+              <button type="button" class="chip" data-lec-tag="유튜브" aria-pressed="false">유튜브</button>
+              <button type="button" class="chip" data-lec-tag="인강" aria-pressed="false">인강</button>
+              <button type="button" class="chip" data-lec-tag="책·아티클" aria-pressed="false">책·아티클</button>
+            </div>
+          </div>
+          <label class="field">배운 핵심 요약<textarea id="lecSummary" rows="2" maxlength="300" placeholder="1~3줄로 정리"></textarea></label>
+          <label class="field">바로 적용할 1가지<input id="lecApply" type="text" maxlength="120" placeholder="예: 내일 아침 10분 쓰기"></label>
+          <div class="lec-row">
+            <label class="field">상태<select id="lecStatus"><option>수강중</option><option>완강</option></select></label>
+            <label class="field">날짜<input id="lecDate" type="date"></label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn" id="lecSubmit">강의 기록 저장</button>
+            <span class="hint" id="lecMsg"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="find-summary">
+        <span class="fs-badge" id="fsBadge">강의 0개 · 적용 0개</span>
+        <span class="fs-memo" id="fsMemo">메모 0건</span>
+      </div>
+      <div class="filters find-filters" id="findFilters" role="group" aria-label="기록 필터">
+        <button type="button" class="chip active" data-filter="전체">전체</button>
+        <button type="button" class="chip" data-filter="강의">강의만</button>
+        <button type="button" class="chip" data-filter="메모">일반 메모</button>
       </div>
       <div id="findList"></div>
+    </section>
     </section>
 
     <!-- ================= 만다라트 ================= -->
@@ -1908,10 +2016,17 @@
       };
     });
     s.finds = (Array.isArray(o.finds) ? o.finds : []).map(function (f) {
+      var isLec = f.type === 'lecture';
       return {
-        id: f.id || uid(), source: String(f.source || ''), found: String(f.found || ''),
+        id: f.id || uid(), type: isLec ? 'lecture' : 'memo',
+        source: String(f.source || ''), found: String(f.found || ''),
         insight: String(f.insight || ''), date: f.date || dateKey(Date.now()),
-        createdAt: f.createdAt || Date.now()
+        createdAt: f.createdAt || Date.now(),
+        /* 유튜브·강의 기록 (예전에 저장한 메모에는 없어도 기본값으로 채운다) */
+        title: String(f.title || ''), url: String(f.url || ''), tag: String(f.tag || ''),
+        summary: String(f.summary || ''), apply: String(f.apply || ''),
+        applied: !!f.applied, appliedAt: f.appliedAt || null,
+        status: f.status === '완강' ? '완강' : '수강중'
       };
     });
     s.settings = {
@@ -1937,6 +2052,7 @@
   var editingSched = null;
   var editingCard = null, cardFilter = '전체', editingCardId = null, confirmingCardId = null;
   var editingFindId = null, confirmingFindId = null;
+  var findType = 'memo', findTag = '', findFilter = '전체';
   var pendingImport = null;
   var selDayKey = null, monthCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   var lastDayKey = dateKey(Date.now());
@@ -2687,77 +2803,269 @@
     toast('실행 카드를 만들었어요.');
   }
 
-  /* ---------- finds ---------- */
+  /* ---------- finds (인사이트 · 유튜브/강의 기록) ---------- */
+  var LEC_TAGS = ['유튜브', '인강', '책·아티클'];
+  function safeLink(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!/^https?:\/\//i.test(s)) return '';
+    try {
+      var p = new URL(s);
+      if (p.protocol !== 'http:' && p.protocol !== 'https:') return '';
+      if (!p.hostname || p.hostname.indexOf('.') < 0) return '';
+      return p.href;
+    } catch (e) { return ''; }
+  }
+  function findCounts() {
+    var c = { lec: 0, applied: 0, memo: 0 };
+    state.finds.forEach(function (f) {
+      if (f.type === 'lecture') { c.lec++; if (f.applied) c.applied++; } else { c.memo++; }
+    });
+    return c;
+  }
+  function renderFindBadge() {
+    var c = findCounts();
+    var b = $('#fsBadge');
+    if (b) b.textContent = '강의 ' + c.lec + '개 · 적용 ' + c.applied + '개';
+    var m = $('#fsMemo');
+    if (m) m.textContent = '메모 ' + c.memo + '건';
+  }
+  function syncFindFilterChips() {
+    $$('#findFilters .chip').forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-filter') === findFilter);
+    });
+  }
+  function setFindType(t) {
+    findType = (t === 'lecture') ? 'lecture' : 'memo';
+    $$('#findType .find-type-btn').forEach(function (b) {
+      var on = b.getAttribute('data-find-type') === findType;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var memoForm = $('#findForm'), lecForm = $('#lectureForm');
+    if (memoForm) memoForm.hidden = (findType !== 'memo');
+    if (lecForm) lecForm.hidden = (findType !== 'lecture');
+  }
+  function setFindTag(tag) {
+    findTag = LEC_TAGS.indexOf(tag) >= 0 ? tag : '';
+    $$('#lecTags .chip').forEach(function (b) {
+      var on = b.getAttribute('data-lec-tag') === findTag;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggleApplied(id) {
+    var f = state.finds.filter(function (x) { return x.id === id; })[0];
+    if (!f) return;
+    f.applied = !f.applied;
+    f.appliedAt = f.applied ? Date.now() : null;
+    commit(); renderFinds();
+    toast(f.applied ? '적용 완료로 표시했어요.' : '적용 완료를 풀었어요.');
+  }
+  function lectureHead(f) {
+    var head = el('div', { class: 'find-head' });
+    head.appendChild(el('span', { class: 'find-date', text: f.date }));
+    if (f.tag) head.appendChild(el('span', { class: 'find-tag', 'data-tag': f.tag, text: f.tag }));
+    head.appendChild(el('span', { class: 'find-state', 'data-s': f.status, text: f.status }));
+    return head;
+  }
   function renderFinds() {
+    renderFindBadge();
     var list = $('#findList');
+    if (!list) return;
     list.textContent = '';
-    var items = state.finds.slice().sort(function (a, b) {
+    var items = state.finds.slice().filter(function (f) {
+      if (findFilter === '강의') return f.type === 'lecture';
+      if (findFilter === '메모') return f.type !== 'lecture';
+      return true;
+    }).sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return b.createdAt - a.createdAt;
     });
-    if (!items.length) { list.appendChild(el('p', { class: 'empty', text: '아직 저장한 인사이트가 없습니다.' })); return; }
+    if (!items.length) {
+      list.appendChild(el('p', {
+        class: 'empty',
+        text: findFilter === '강의' ? '아직 기록한 강의가 없습니다. 위에서 [유튜브·강의]를 골라 남겨 보세요.'
+          : (findFilter === '메모' ? '아직 일반 메모가 없습니다.' : '아직 저장한 인사이트가 없습니다.')
+      }));
+      return;
+    }
     items.forEach(function (f) {
-      var item = el('article', { class: 'find-item', 'data-id': f.id });
-      item.appendChild(el('div', { class: 'find-date', text: f.date }));
-      if (editingFindId === f.id) {
-        var src = el('input', { type: 'text', 'aria-label': '출처' }); src.value = f.source;
-        var fnd = el('textarea', { rows: '2', 'aria-label': '오늘의 인사이트' }); fnd.value = f.found;
-        var ins = el('textarea', { rows: '2', 'aria-label': '내 깨달음' }); ins.value = f.insight;
-        var dt = el('input', { type: 'date', 'aria-label': '날짜' }); dt.value = f.date;
-        item.appendChild(el('label', { class: 'field' }, '출처', src));
-        item.appendChild(el('label', { class: 'field' }, '오늘의 인사이트', fnd));
-        item.appendChild(el('label', { class: 'field' }, '내 깨달음', ins));
-        item.appendChild(el('label', { class: 'field' }, '날짜', dt));
-        item.appendChild(el('div', { class: 'actions' },
-          el('button', {
-            type: 'button', class: 'btn small', onclick: function () {
-              if (!fnd.value.trim()) { toast('오늘의 인사이트를 적어 주세요.'); return; }
-              f.source = src.value.trim(); f.found = fnd.value.trim(); f.insight = ins.value.trim();
-              f.date = dt.value || f.date;
-              editingFindId = null; commit(); renderFinds(); toast('인사이트를 고쳤어요.');
-            }
-          }, '저장'),
-          el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = null; renderFinds(); } }, '취소')
-        ));
-      } else if (confirmingFindId === f.id) {
-        item.appendChild(el('p', { class: 'find-found', text: f.found }));
-        item.appendChild(el('div', { class: 'confirm' },
-          el('p', { text: '이 인사이트를 삭제할까요?' }),
-          el('div', { class: 'actions' },
-            el('button', {
-              type: 'button', class: 'btn small danger', onclick: function () {
-                state.finds = state.finds.filter(function (x) { return x.id !== f.id; });
-                confirmingFindId = null; commit(); renderFinds(); toast('인사이트를 삭제했어요.');
-              }
-            }, '삭제'),
-            el('button', { type: 'button', class: 'btn small ghost', onclick: function () { confirmingFindId = null; renderFinds(); } }, '취소')
-          )
-        ));
-      } else {
-        if (f.source) item.appendChild(el('div', { class: 'find-source', text: '출처 · ' + f.source }));
-        item.appendChild(el('p', { class: 'find-found', text: f.found }));
-        if (f.insight) item.appendChild(el('p', { class: 'find-insight' }, el('b', { text: '내 깨달음' }), f.insight));
-        item.appendChild(el('div', { class: 'actions' },
-          el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = f.id; confirmingFindId = null; renderFinds(); } }, '수정'),
-          el('button', { type: 'button', class: 'btn small danger', onclick: function () { confirmingFindId = f.id; editingFindId = null; renderFinds(); } }, '삭제')
-        ));
-      }
-      list.appendChild(item);
+      list.appendChild(f.type === 'lecture' ? lectureCard(f) : memoCard(f));
     });
+  }
+  function memoCard(f) {
+    var item = el('article', { class: 'find-item', 'data-id': f.id, 'data-type': 'memo' });
+    item.appendChild(el('div', { class: 'find-date', text: f.date }));
+    if (editingFindId === f.id) {
+      var src = el('input', { type: 'text', 'aria-label': '출처' }); src.value = f.source;
+      var fnd = el('textarea', { rows: '2', 'aria-label': '오늘의 인사이트' }); fnd.value = f.found;
+      var ins = el('textarea', { rows: '2', 'aria-label': '내 깨달음' }); ins.value = f.insight;
+      var dt = el('input', { type: 'date', 'aria-label': '날짜' }); dt.value = f.date;
+      item.appendChild(el('label', { class: 'field' }, '출처', src));
+      item.appendChild(el('label', { class: 'field' }, '오늘의 인사이트', fnd));
+      item.appendChild(el('label', { class: 'field' }, '내 깨달음', ins));
+      item.appendChild(el('label', { class: 'field' }, '날짜', dt));
+      item.appendChild(el('div', { class: 'actions' },
+        el('button', {
+          type: 'button', class: 'btn small', onclick: function () {
+            if (!fnd.value.trim()) { toast('오늘의 인사이트를 적어 주세요.'); return; }
+            f.source = src.value.trim(); f.found = fnd.value.trim(); f.insight = ins.value.trim();
+            f.date = dt.value || f.date;
+            editingFindId = null; commit(); renderFinds(); toast('인사이트를 고쳤어요.');
+          }
+        }, '저장'),
+        el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = null; renderFinds(); } }, '취소')
+      ));
+    } else if (confirmingFindId === f.id) {
+      item.appendChild(el('p', { class: 'find-found', text: f.found }));
+      item.appendChild(el('div', { class: 'confirm' },
+        el('p', { text: '이 인사이트를 삭제할까요?' }),
+        el('div', { class: 'actions' },
+          el('button', {
+            type: 'button', class: 'btn small danger', onclick: function () {
+              state.finds = state.finds.filter(function (x) { return x.id !== f.id; });
+              confirmingFindId = null; commit(); renderFinds(); toast('인사이트를 삭제했어요.');
+            }
+          }, '삭제'),
+          el('button', { type: 'button', class: 'btn small ghost', onclick: function () { confirmingFindId = null; renderFinds(); } }, '취소')
+        )
+      ));
+    } else {
+      if (f.source) item.appendChild(el('div', { class: 'find-source', text: '출처 · ' + f.source }));
+      item.appendChild(el('p', { class: 'find-found', text: f.found }));
+      if (f.insight) item.appendChild(el('p', { class: 'find-insight' }, el('b', { text: '내 깨달음' }), f.insight));
+      item.appendChild(el('div', { class: 'actions' },
+        el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = f.id; confirmingFindId = null; renderFinds(); } }, '수정'),
+        el('button', { type: 'button', class: 'btn small danger', onclick: function () { confirmingFindId = f.id; editingFindId = null; renderFinds(); } }, '삭제')
+      ));
+    }
+    return item;
+  }
+  function lectureCard(f) {
+    var item = el('article', { class: 'find-item is-lecture', 'data-id': f.id, 'data-type': 'lecture' });
+    item.appendChild(lectureHead(f));
+    if (editingFindId === f.id) {
+      var ti = el('input', { type: 'text', maxlength: '80', 'aria-label': '강의 제목' }); ti.value = f.title || '';
+      var ur = el('input', { type: 'text', inputmode: 'url', autocomplete: 'url', spellcheck: 'false', 'aria-label': '강의 링크' }); ur.value = f.url || '';
+      var tg = el('select', { 'aria-label': '출처 태그' });
+      tg.appendChild(el('option', { value: '', text: '태그 없음' }));
+      LEC_TAGS.forEach(function (t) {
+        var o = el('option', { value: t, text: t }); if (t === f.tag) o.selected = true; tg.appendChild(o);
+      });
+      var sm = el('textarea', { rows: '2', maxlength: '300', 'aria-label': '배운 핵심 요약' }); sm.value = f.summary || '';
+      var ap = el('input', { type: 'text', maxlength: '120', 'aria-label': '바로 적용할 1가지' }); ap.value = f.apply || '';
+      var st = el('select', { 'aria-label': '상태' });
+      ['수강중', '완강'].forEach(function (v) {
+        var o = el('option', { value: v, text: v }); if (v === f.status) o.selected = true; st.appendChild(o);
+      });
+      var dt = el('input', { type: 'date', 'aria-label': '날짜' }); dt.value = f.date;
+      item.appendChild(el('label', { class: 'field' }, '강의 제목', ti));
+      item.appendChild(el('label', { class: 'field' }, '링크', ur));
+      item.appendChild(el('label', { class: 'field' }, '출처 태그', tg));
+      item.appendChild(el('label', { class: 'field' }, '배운 핵심 요약', sm));
+      item.appendChild(el('label', { class: 'field' }, '바로 적용할 1가지', ap));
+      item.appendChild(el('div', { class: 'lec-row' },
+        el('label', { class: 'field' }, '상태', st),
+        el('label', { class: 'field' }, '날짜', dt)
+      ));
+      item.appendChild(el('div', { class: 'actions' },
+        el('button', {
+          type: 'button', class: 'btn small', onclick: function () {
+            var title = ti.value.trim();
+            if (!title) { toast('강의 제목을 적어 주세요.'); ti.focus(); return; }
+            var raw = ur.value.trim(), url = safeLink(raw);
+            if (raw && !url) { toast('링크는 https:// 또는 http://로 시작하는 주소만 저장할 수 있어요.'); ur.focus(); return; }
+            f.title = title; f.url = url; f.tag = tg.value || '';
+            f.summary = sm.value.trim(); f.apply = ap.value.trim();
+            f.status = st.value === '완강' ? '완강' : '수강중';
+            f.date = dt.value || f.date;
+            if (!f.apply) { f.applied = false; f.appliedAt = null; }
+            editingFindId = null; commit(); renderFinds(); toast('강의 기록을 고쳤어요.');
+          }
+        }, '저장'),
+        el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = null; renderFinds(); } }, '취소')
+      ));
+      return item;
+    }
+    if (confirmingFindId === f.id) {
+      item.appendChild(el('h3', { class: 'find-title', text: f.title || '(제목 없음)' }));
+      item.appendChild(el('div', { class: 'confirm' },
+        el('p', { text: '이 강의 기록을 삭제할까요?' }),
+        el('div', { class: 'actions' },
+          el('button', {
+            type: 'button', class: 'btn small danger', onclick: function () {
+              state.finds = state.finds.filter(function (x) { return x.id !== f.id; });
+              confirmingFindId = null; commit(); renderFinds(); toast('강의 기록을 삭제했어요.');
+            }
+          }, '삭제'),
+          el('button', { type: 'button', class: 'btn small ghost', onclick: function () { confirmingFindId = null; renderFinds(); } }, '취소')
+        )
+      ));
+      return item;
+    }
+    item.appendChild(el('h3', { class: 'find-title', text: f.title || '(제목 없음)' }));
+    var link = safeLink(f.url);
+    if (link) {
+      item.appendChild(el('a', { class: 'find-open', href: link, target: '_blank', rel: 'noopener noreferrer', text: '영상/강의 열기 ↗' }));
+    }
+    if (f.summary) item.appendChild(el('p', { class: 'find-insight lec-summary' }, el('b', { text: '배운 핵심' }), f.summary));
+    if (f.apply) {
+      var box = el('div', { class: 'find-apply' + (f.applied ? ' done' : '') });
+      box.appendChild(el('span', { class: 'find-apply-label', text: '바로 적용할 1가지' }));
+      box.appendChild(el('p', { class: 'find-apply-text', text: f.apply }));
+      box.appendChild(el('button', {
+        type: 'button', class: 'find-check', 'aria-pressed': f.applied ? 'true' : 'false',
+        onclick: function () { toggleApplied(f.id); }
+      }, f.applied ? '✓ 적용 완료' : '적용 완료'));
+      item.appendChild(box);
+    }
+    item.appendChild(el('div', { class: 'actions' },
+      el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingFindId = f.id; confirmingFindId = null; renderFinds(); } }, '수정'),
+      el('button', { type: 'button', class: 'btn small danger', onclick: function () { confirmingFindId = f.id; editingFindId = null; renderFinds(); } }, '삭제')
+    ));
+    return item;
   }
   function addFind(ev) {
     if (ev) ev.preventDefault();
     var found = $('#findFound').value.trim();
     if (!found) { $('#findMsg').textContent = '오늘의 인사이트를 적어 주세요.'; $('#findFound').focus(); return; }
     state.finds.push({
-      id: uid(), source: $('#findSource').value.trim(), found: found,
+      id: uid(), type: 'memo', source: $('#findSource').value.trim(), found: found,
       insight: $('#findInsight').value.trim(), date: $('#findDate').value || dateKey(Date.now()),
-      createdAt: Date.now()
+      createdAt: Date.now(),
+      title: '', url: '', tag: '', summary: '', apply: '', applied: false, appliedAt: null, status: '수강중'
     });
     $('#findSource').value = ''; $('#findFound').value = ''; $('#findInsight').value = '';
     $('#findMsg').textContent = '';
+    if (findFilter === '강의') { findFilter = '전체'; syncFindFilterChips(); }
     commit(); renderFinds();
     toast('인사이트에 저장했어요.');
+  }
+  function addLecture(ev) {
+    if (ev) ev.preventDefault();
+    var title = $('#lecTitle').value.trim();
+    if (!title) { $('#lecMsg').textContent = '강의 제목을 적어 주세요.'; $('#lecTitle').focus(); return; }
+    var rawUrl = $('#lecUrl').value.trim(), url = safeLink(rawUrl);
+    if (rawUrl && !url) {
+      $('#lecMsg').textContent = '링크는 https:// 또는 http://로 시작하는 주소만 저장할 수 있어요.';
+      $('#lecUrl').focus(); return;
+    }
+    var tag = findTag;
+    if (!tag && url && /youtu\.?be/i.test(url)) tag = '유튜브';
+    state.finds.push({
+      id: uid(), type: 'lecture', title: title, url: url, tag: tag,
+      summary: $('#lecSummary').value.trim(), apply: $('#lecApply').value.trim(),
+      applied: false, appliedAt: null, status: $('#lecStatus').value === '완강' ? '완강' : '수강중',
+      date: $('#lecDate').value || dateKey(Date.now()),
+      source: '', found: '', insight: '', createdAt: Date.now()
+    });
+    $('#lecTitle').value = ''; $('#lecUrl').value = ''; $('#lecSummary').value = ''; $('#lecApply').value = '';
+    $('#lecStatus').value = '수강중';
+    $('#lecMsg').textContent = '';
+    setFindTag('');
+    if (findFilter === '메모') { findFilter = '전체'; syncFindFilterChips(); }
+    commit(); renderFinds();
+    toast('강의 기록을 저장했어요.');
   }
 
   /* ---------- sync ---------- */
@@ -3085,6 +3393,25 @@
 
     $('#findDate').value = dateKey(Date.now());
     $('#findForm').addEventListener('submit', addFind);
+    if ($('#lecDate')) $('#lecDate').value = dateKey(Date.now());
+    if ($('#lectureForm')) $('#lectureForm').addEventListener('submit', addLecture);
+    if ($('#findType')) $('#findType').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.find-type-btn'); if (!b) return;
+      setFindType(b.getAttribute('data-find-type'));
+    });
+    if ($('#lecTags')) $('#lecTags').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.chip'); if (!b) return;
+      var t = b.getAttribute('data-lec-tag');
+      setFindTag(findTag === t ? '' : t);
+    });
+    if ($('#findFilters')) $('#findFilters').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.chip'); if (!b) return;
+      findFilter = b.getAttribute('data-filter') || '전체';
+      syncFindFilterChips();
+      renderFinds();
+    });
+    setFindType(findType);
+    setFindTag(findTag);
 
     $('#exportBtn').addEventListener('click', exportJson);
     $('#importFile').addEventListener('change', function (ev) { pickImport(ev.target.files && ev.target.files[0]); });
