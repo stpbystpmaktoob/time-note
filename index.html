@@ -7858,8 +7858,32 @@
   }
 
   /* ------------------------------------------------ 비전보드 스튜디오 */
-  var VB_DEFAULTS = { style: 'sage-scrapbook', ratio: '9:16', title: '2027 VISION BOARD', bg: '', deco: true, resolution: true, bucket: true };
+  var VB_DEFAULTS = { style: 'sage-scrapbook', ratio: '9:16', bg: '', deco: true, resolution: true, bucket: true };
+  var VB_OLD_DEFAULT_TITLE = '2027 VISION BOARD';
   var vbTimer = null, vbOpenFlag = false;
+
+  /* 만년 다이어리식 연도 — 11·12월이면 내년, 1~10월이면 올해 */
+  function vbTargetYear() {
+    var now = new Date();
+    return now.getFullYear() + (now.getMonth() >= 10 ? 1 : 0);
+  }
+  function getDefaultVisionTitle() {
+    return vbTargetYear() + ' VISION BOARD';
+  }
+  /* 사용자가 직접 고친 타이틀인지 — 새 저장본은 titleCustom,
+     예전 저장본은 옛 기본값('2027 VISION BOARD')과 다른 문구면 직접 고친 것으로 본다 */
+  function vbTitleIsCustom(v) {
+    if (!v || typeof v !== 'object') return false;
+    if (v.titleCustom === true) return true;
+    if (v.titleCustom === false) return false;
+    var t = typeof v.title === 'string' ? v.title.trim() : '';
+    return !!t && t !== VB_OLD_DEFAULT_TITLE;
+  }
+  function vbTitleValue(v) {
+    var t = (v && typeof v.title === 'string') ? v.title : '';
+    if (t.trim() && vbTitleIsCustom(v)) return t;
+    return getDefaultVisionTitle();
+  }
 
   function vbCfg() {
     var v = (state.vb && typeof state.vb === 'object') ? state.vb : {};
@@ -7867,7 +7891,8 @@
     return {
       style: ok ? v.style : VB_DEFAULTS.style,
       ratio: (v.ratio === '1:1' || v.ratio === '3:4') ? v.ratio : '9:16',
-      title: typeof v.title === 'string' ? v.title : VB_DEFAULTS.title,
+      title: vbTitleValue(v),
+      titleCustom: vbTitleIsCustom(v),
       bg: typeof v.bg === 'string' ? v.bg : '',
       deco: v.deco !== false,
       resolution: v.resolution !== false,
@@ -7881,7 +7906,7 @@
     return {
       style: c.style,
       ratio: c.ratio,
-      title: (c.title || '').trim() || VB_DEFAULTS.title,
+      title: (c.title || '').trim() || getDefaultVisionTitle(),
       bg: c.bg || '',
       deco: c.deco,
       vision: state.vision || '',
@@ -8020,6 +8045,8 @@
     var c = vbCfg();
     vbSyncUI(c);
     vbRender();
+    var ti = $('#vbTitleField');
+    if (ti) ti.placeholder = getDefaultVisionTitle();
     var close = $('#vbClose');
     if (close) close.focus();
     var msg = $('#vbMsg');
@@ -8037,7 +8064,7 @@
     var btn = $('#vbSaveBtn'), msg = $('#vbMsg');
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = '이미지를 만드는 중이에요';
-    var name = 'vision-board-2027-' + stamp() + '.png';
+    var name = 'vision-board-' + vbTargetYear() + '-' + stamp() + '.png';
     try {
       VB.build(vbPayload(c), function (full) {
         full.toBlob(function (blob) {
@@ -8065,9 +8092,11 @@
     if (saveBtn) saveBtn.addEventListener('click', vbSavePng);
     var ti = $('#vbTitleField');
     if (ti) {
+      ti.placeholder = getDefaultVisionTitle();
       ti.addEventListener('input', function () {
         var c = vbCfg();
         c.title = ti.value.slice(0, 40);
+        c.titleCustom = true;
         state.vb = c;
         vbQueue();
         if (saveTimer) clearTimeout(saveTimer);
