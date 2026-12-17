@@ -179,6 +179,9 @@
   .brand-text{min-width:0}
   h1{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:800;line-height:1.25}
   .brand-sub{margin:3px 0 0;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+  /* 이름·일주 개인 링크: 이름이 길어도 머리말이 넘치지 않게 */
+  .brand-text.is-personal h1{font-size:20px;word-break:keep-all;overflow-wrap:anywhere}
+  .brand-text h1,.brand-sub{word-break:keep-all;overflow-wrap:anywhere}
   .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .top-right .today{
     font-size:12.5px;color:var(--aqua-deep);letter-spacing:-.01em;padding:8px 13px;
@@ -807,6 +810,7 @@
     .brand-mark{width:36px;height:36px;border-radius:12px}
     h1{font-size:19.5px}
     .brand-sub{font-size:11.5px}
+    .brand-text.is-personal h1{font-size:17.5px}
     .top-right{gap:8px;width:100%;justify-content:space-between}
     .top-right .today{font-size:11.5px;padding:7px 12px}
     .top-right .btn.small{flex:none}
@@ -1882,6 +1886,42 @@
     return e ? e.seal : '개운';
   }
 
+  /* 지금 모드의 오행 이름(예: 물·나무). 이름·일주 URL로 들어온 개인 링크의 머리말에 쓴다. */
+  function elementNames(key) {
+    var t = TN.current() || {};
+    var els = [];
+    if (key === 'custom') els = Array.isArray(t.els) ? t.els : [];
+    else {
+      var e = TN.elementByKey(key);
+      els = e ? e.els : (Array.isArray(t.els) ? t.els : []);
+    }
+    return els.map(function (k) { return EL_NAME[k] || k; }).join('·');
+  }
+
+  /* 개인 링크용 안내: 특정 일간(무토 등) 문구 없이 오행만으로 일반 개운 안내를 만든다. */
+  var EL_OPEN = {
+    water: '물로 막힌 길을 돌아 흐르게 하고',
+    wood: '나무로 새 순서를 붙이고',
+    fire: '불로 온기를 말과 빛으로 꺼내고',
+    earth: '흙으로 중심을 다지고',
+    metal: '쇠로 군더더기를 덜어내고'
+  };
+  function personalGuide(key) {
+    var names = elementNames(key);
+    if (!names) return '';
+    var els = [];
+    if (key === 'custom') {
+      var t = TN.current() || {};
+      els = Array.isArray(t.els) ? t.els : [];
+    } else {
+      var e = TN.elementByKey(key);
+      els = e ? e.els : [];
+    }
+    var lines = els.map(function (k) { return EL_OPEN[k] || ''; }).filter(Boolean);
+    var head = '부족한 ' + names + ' 기운을 색과 리듬으로 채우는 개운 모드';
+    return lines.length ? head + ' — ' + lines.join(', ') + '요' : head + '예요';
+  }
+
   function applySample(key) {
     var seed = SEEDS[key];
     if (!seed) return false;
@@ -1909,7 +1949,9 @@
     applySample: applySample,
     swap: swap,
     guideFor: guideFor,
-    sealFor: sealFor
+    sealFor: sealFor,
+    elementNames: elementNames,
+    personalGuide: personalGuide
   };
 
   /* 첫 방문: 고른 오행의 예시 기록을 세팅한다. 이미 기록이 있으면 건드리지 않는다. */
@@ -6037,7 +6079,8 @@
 })();
 </script>
 <script>
-/* 상단 개운 배너: 지금 오행 모드의 색·가이드·샘플 상태를 보여 주고 테마 창으로 이어 줍니다. */
+/* 상단 개운 배너: 지금 오행 모드의 색·가이드·샘플 상태를 보여 주고 테마 창으로 이어 줍니다.
+   ?name=·?ilju= 로 들어오면 그 사람 이름과 일주로 머리말을 바꾸고, 특정 일간 문구 없이 일반 안내를 씁니다. */
 (function () {
   'use strict';
   var TN = window.__tnTheme, S = window.__saju;
@@ -6048,11 +6091,54 @@
   var subText = document.getElementById('sajuSubText');
   var tag = document.getElementById('sajuTag');
   var more = document.getElementById('sajuMore');
+  var brandTitle = document.querySelector('.brand-text h1');
+  var brandSub = document.querySelector('.brand-sub');
   if (!bar || !seal || !guide || !subText) return;
+
+  var DEFAULT_SUB = brandSub ? brandSub.textContent : '';
+
+  /* URL 쿼리에서 이름·일주를 읽는다. 표시는 textContent로만 하므로 입력값이 HTML로 해석되지 않는다. */
+  var WHO = (function () {
+    function read(param) {
+      var raw = '';
+      try {
+        raw = new URLSearchParams(window.location.search || '').get(param) || '';
+      } catch (e) {
+        var m = new RegExp('[?&]' + param + '=([^&]*)').exec(window.location.search || '');
+        if (m) {
+          try { raw = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e2) { raw = m[1]; }
+        }
+      }
+      return String(raw == null ? '' : raw).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function cut(v, max) {
+      return v.length > max ? v.slice(0, max).trim() : v;
+    }
+    return { name: cut(read('name'), 12), ilju: cut(read('ilju'), 16) };
+  })();
+  var isPersonal = !!(WHO.name || WHO.ilju);
+
+  function paintWho(t) {
+    if (!isPersonal) return;
+    var names = S.elementNames(t.el || '');
+    if (WHO.name && brandTitle) {
+      brandTitle.textContent = WHO.name + ' 님의 개운 타임노트';
+      document.title = WHO.name + ' 님의 개운 타임노트';
+      var bt = brandTitle.parentNode;
+      if (bt) bt.classList.add('is-personal');
+    }
+    if (brandSub) {
+      var head = [];
+      if (WHO.ilju) head.push(WHO.ilju);
+      if (names) head.push(names + ' 보완 모드');
+      brandSub.textContent = head.length ? head.join(' · ') : DEFAULT_SUB;
+    }
+  }
 
   function render() {
     var t = TN.current() || TN.DEFAULT_THEME;
     var key = t.el || '';
+    paintWho(t);
     if (!key) {
       bar.classList.add('is-off');
       seal.textContent = '개운';
@@ -6063,7 +6149,7 @@
     }
     bar.classList.remove('is-off');
     seal.textContent = S.sealFor(key);
-    var g = S.guideFor(key);
+    var g = isPersonal ? S.personalGuide(key) : S.guideFor(key);
     if (g) guide.textContent = g;
     var sample = S.isSample();
     if (tag) tag.hidden = !sample;
