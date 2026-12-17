@@ -7095,7 +7095,11 @@
       pc.textContent = state.photos.length ? state.photos.length + '장' : '사진은 원하는 만큼 넣을 수 있어요';
     }
     var addBtn = $('#dm-photoAdd');
-    if (addBtn) addBtn.disabled = state.photos.length >= MAX_PHOTOS;
+    if (addBtn) {
+      /* 사진이 0장이면 빈 점선 박스 안의 '사진 추가' 버튼만 남기고 헤더 버튼은 숨긴다. */
+      addBtn.hidden = !state.photos.length;
+      addBtn.disabled = state.photos.length >= MAX_PHOTOS;
+    }
   }
 
   /* ---- 사진 편집 시트 ---- */
