@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F6FAFB">
-<meta name="description" content="사주 개운 타임노트 - 부족한 오행을 색과 가이드로 채우고, 하루 기록과 만다라트·비전보드로 꿈을 펼치는 예시 웹앱">
+<meta name="description" content="오행 타임노트 - 부족한 오행을 색과 가이드로 채우고, 하루 기록과 만다라트·비전보드로 꿈을 펼치는 사주 맞춤 타임노트">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="개운 타임노트">
+<meta name="apple-mobile-web-app-title" content="오행 타임노트">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>개운 타임노트</title>
-<!-- 올인원: 사주 개운 모드 + 타임노트 + 만다라트 + 비전보드 (샘플) -->
+<title>오행 타임노트</title>
+<!-- 올인원: 사주 오행 보완 모드 + 타임노트 + 만다라트 + 비전보드 (샘플) -->
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -1329,7 +1329,7 @@
   }
   .tn-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 
-  /* ---------- 사주 개운 배너 ---------- */
+  /* ---------- 사주 오행 배너 ---------- */
   .saju-bar{
     display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:14px 0 0;padding:8px 14px 12px;
     border:1px solid var(--tn-AC848);border-radius:18px;
@@ -1389,7 +1389,7 @@
   }
   .saju-recall:hover{background:linear-gradient(135deg,var(--aqua),var(--sky));border-color:transparent;filter:brightness(1.04)}
 
-  /* ---------- 첫 방문 온보딩 선택 모달 · 추천 개운법 불러오기 확인 ---------- */
+  /* ---------- 첫 방문 온보딩 선택 모달 · 추천 루틴 불러오기 확인 ---------- */
   .saju-onboard-back{position:absolute;inset:0;background:rgba(var(--ink-rgb),.42)}
   .saju-onboard{width:min(460px,100%);padding:22px 20px 18px}
   .saju-onboard-mode{
@@ -1420,7 +1420,7 @@
   .saju-load{width:min(460px,100%)}
   .saju-load-msg{margin:4px 0 0;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
 
-  /* ---------- 사주 오행 개운 모드(테마 창) ---------- */
+  /* ---------- 사주 오행 보완 모드(테마 창) ---------- */
   .tn-elements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
   .tn-el{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:74px;padding:10px 6px;
@@ -1696,7 +1696,7 @@
   ];
   var DEFAULT_THEME = { id: 'aqua', accent: '#0EA5A4', bg: '#F6FAFB' };
 
-  /* 사주 오행 개운 모드: 오행마다 보완 팔레트와 상단 가이드를 정해 둔다. */
+  /* 사주 오행 보완 모드: 오행마다 보완 팔레트와 상단 가이드를 정해 둔다. */
   var ELEMENTS = [
     { key: 'waterwood', name: '물·나무', seal: '물·나무', els: ['water', 'wood'], accent: '#0EA5A4', bg: '#F6FAFB' },
     { key: 'wood',      name: '나무',    seal: '나무',    els: ['wood'],  accent: '#3F8B57', bg: '#F4FAF3' },
@@ -1810,7 +1810,7 @@
       if (PRESETS[i].id === o.id) { o.accent = PRESETS[i].accent; o.bg = PRESETS[i].bg; break; }
     }
     if (!o.id) o.id = (o.accent === DEFAULT_THEME.accent && o.bg === DEFAULT_THEME.bg) ? 'aqua' : 'custom';
-    /* 사주 오행 개운 모드가 저장돼 있으면 그 팔레트를 따른다. */
+    /* 사주 오행 보완 모드가 저장돼 있으면 그 팔레트를 따른다. */
     o.el = '';
     o.els = [];
     if (t && typeof t.el === 'string' && t.el) {
@@ -1956,7 +1956,7 @@
 })();
 </script>
 <script>
-/* 사주 개운 샘플 데이터 — 실명·생년월일·직장 없이 익명 예시로만 채운다.
+/* 사주 오행 샘플 데이터 — 실명·생년월일·직장 없이 익명 예시로만 채운다.
    기본값은 물·나무(수·목) 보완형 무토 일간 예시이고, 오행마다 예시 기록을 따로 둔다. */
 (function () {
   'use strict';
@@ -2001,7 +2001,7 @@
   var SEEDS = {
     waterwood: {
       key: 'waterwood',
-      guide: '무토(큰 산) 일간 · 부족한 물(재물 흐름)과 나무(돌파력)를 채우는 개운 모드 — 2026~2027 정비 후 2029 병자 대운을 준비해요',
+      guide: '무토(큰 산) 일간 · 부족한 물(재물 흐름)과 나무(돌파력)를 채우는 오행 보완 모드 — 2026~2027 정비 후 2029 병자 대운을 준비해요',
       schedules: [
         { start: '07:00', end: '07:20', name: '아침 물 한 잔 + 20분 걷기 (목·수 보완)' },
         { start: '23:00', end: '23:20', name: '밤 11시 화면 끄기 (과열 방지)' }
@@ -2016,7 +2016,7 @@
         { source: '명리 분석 노트', found: '돈이 열리는 시계와 마음이 편한 시계는 다르다 — 성과 없는 날의 쉼도 일정에 넣기', insight: '쉼은 비는 시간이 아니라 일정에 넣어야 오래 갑니다.' }
       ],
       dream: {
-        title: '나의 개운 만다라트',
+        title: '나의 오행 만다라트',
         vision: '만든 재능에 제값을 붙이고, 쉼까지 내 편으로 만드는 한 해',
         resolution: '올해는 더 만들기보다 만든 것에 이름과 값을 붙이는 데 씁니다. 완성 전이라도 판매 링크와 가격표를 먼저 걸고, 혼자 다 하던 일은 하루에 하나씩 넘깁니다. 2026~2027년은 정비하고 문서와 귀인을 모으는 시기로 두고, 몸의 물과 잠을 일정에 넣어 2029년의 큰 물길을 준비합니다.',
         bucket: ['내 이름으로 된 콘텐츠 첫 판매 링크 만들기', '비상금 3개월치 채우기', '가족과 물가 나들이 다녀오기'],
@@ -2036,7 +2036,7 @@
 
     wood: {
       key: 'wood',
-      guide: '나무(돌파력·시작)를 채우는 개운 모드 — 멈춰 있던 일에 첫 순서를 붙이고, 작게 시작해 밖으로 뻗어요',
+      guide: '나무(돌파력·시작)를 채우는 오행 보완 모드 — 멈춰 있던 일에 첫 순서를 붙이고, 작게 시작해 밖으로 뻗어요',
       schedules: [
         { start: '07:30', end: '07:40', name: '아침 10분 계획 (나무 기운 깨우기)' },
         { start: '19:00', end: '19:15', name: '저녁 15분 산책 (자라남을 확인)' }
@@ -2051,7 +2051,7 @@
         { source: '명리 분석 노트', found: '새 일은 크게 벌이지 말고 일주일 단위로 실험할 때 오래 간다', insight: '한 번에 하나, 일주일만 해 보고 판단해요.' }
       ],
       dream: {
-        title: '나의 개운 만다라트',
+        title: '나의 오행 만다라트',
         vision: '멈춰 있던 일에 첫 순서를 붙이고, 작게 시작해 끝까지 가는 한 해',
         resolution: '올해는 새로 벌이는 일보다 이미 마음에 둔 일의 첫 순서를 붙이는 데 씁니다. 10분이라도 먼저 손대고, 80%에서 한 번 꺼내 보여 줍니다. 배운 것은 혼자 쌓지 않고 한 사람에게 설명하고, 일주일에 한 번 시작한 일을 돌아봅니다.',
         bucket: ['미뤄 둔 일 하나를 끝내기', '배우고 싶던 강의 1개 완주', '가족과 새로 가 본 곳 1곳 다녀오기'],
@@ -2071,7 +2071,7 @@
 
     fire: {
       key: 'fire',
-      guide: '불(온기·표현)을 채우는 개운 모드 — 안으로 삼키지 말고 오늘 한 번 말과 빛으로 꺼내 놓아요',
+      guide: '불(온기·표현)을 채우는 오행 보완 모드 — 안으로 삼키지 말고 오늘 한 번 말과 빛으로 꺼내 놓아요',
       schedules: [
         { start: '08:00', end: '08:10', name: '아침 햇빛 10분 (온기 채우기)' },
         { start: '21:30', end: '21:40', name: '저녁 10분 스트레칭 (열 내리기)' }
@@ -2086,7 +2086,7 @@
         { source: '명리 분석 노트', found: '열은 오래 타면 지친다 — 자주 짧게 꺼내는 쪽이 오래 간다', insight: '크게 한 번보다 짧게 자주 보여 줘요.' }
       ],
       dream: {
-        title: '나의 개운 만다라트',
+        title: '나의 오행 만다라트',
         vision: '삼킨 마음을 말과 결과물로 꺼내, 내 이름을 알리는 한 해',
         resolution: '올해는 잘하려고 준비하느라 삼키던 말을 짧게라도 꺼냅니다. 1분 녹음, 30초 영상, 한 줄 글처럼 작은 형식으로 자주 내놓고, 반응은 기록만 합니다. 열이 오르면 한 걸음 물러나 쉬고, 고마움은 그날 말로 전합니다.',
         bucket: ['1분 소개 영상 1개 남기기', '작업물 12개 공개하기', '가족과 웃으며 사진 남기기'],
@@ -2106,7 +2106,7 @@
 
     earth: {
       key: 'earth',
-      guide: '흙(중심·안정)을 채우는 개운 모드 — 벌이기보다 자리를 다지고, 반복되는 하루의 리듬부터 세워요',
+      guide: '흙(중심·안정)을 채우는 오행 보완 모드 — 벌이기보다 자리를 다지고, 반복되는 하루의 리듬부터 세워요',
       schedules: [
         { start: '07:40', end: '07:50', name: '아침 10분 집 정리 (자리 다지기)' },
         { start: '20:30', end: '20:40', name: '저녁 식탁 정리 10분 (중심 잡기)' }
@@ -2121,7 +2121,7 @@
         { source: '명리 분석 노트', found: '지키는 힘은 버티는 데서 오지만, 버티기만 하면 굳는다', insight: '작은 변화를 함께 둬야 중심이 살아 있어요.' }
       ],
       dream: {
-        title: '나의 개운 만다라트',
+        title: '나의 오행 만다라트',
         vision: '서두르지 않고 매일 같은 자리에서 조금씩 쌓는 한 해',
         resolution: '올해는 크게 벌이지 않고 자리를 다집니다. 같은 시간에 일어나고, 하루 세 끼와 잠은 지키고, 돈은 한 장 예산으로 봅니다. 다 떠안으려는 마음이 올라오면 하나는 넘기고, 한 달에 한 번은 낯선 방식도 써 봅니다.',
         bucket: ['집 안 내 자리 하나 완성하기', '비상금 3개월치 모으기', '가족과 매달 한 번 나들이'],
@@ -2141,7 +2141,7 @@
 
     metal: {
       key: 'metal',
-      guide: '쇠(정리·결단)를 채우는 개운 모드 — 쌓아 둔 것을 자르고, 남길 것에만 이름과 값을 붙여요',
+      guide: '쇠(정리·결단)를 채우는 오행 보완 모드 — 쌓아 둔 것을 자르고, 남길 것에만 이름과 값을 붙여요',
       schedules: [
         { start: '18:00', end: '18:10', name: '책상 위 10개 비우기 (군살 덜기)' },
         { start: '22:00', end: '22:10', name: '밤 10시 알림 끄기 (경계 세우기)' }
@@ -2156,7 +2156,7 @@
         { source: '명리 분석 노트', found: '결정은 정보가 아니라 기한이 있어야 끝난다', insight: '결정할 시각을 정해 두면 미루지 않아요.' }
       ],
       dream: {
-        title: '나의 개운 만다라트',
+        title: '나의 오행 만다라트',
         vision: '버릴 것은 버리고 남길 것에 값을 매기는 한 해',
         resolution: '올해는 더하는 일보다 덜어내는 일을 먼저 합니다. 하루 10개 버리기처럼 작게 시작해 물건·일·관계의 군살을 정리하고, 남긴 것에는 가격표와 기준을 붙입니다. 결정은 기한을 정해 그 안에 끝냅니다.',
         bucket: ['작업실·책상 완전히 정리하기', '내 상품 가격표 3종 만들기', '안 쓰는 물건 절반 처분하기'],
@@ -2176,7 +2176,7 @@
 
     water: {
       key: 'water',
-      guide: '물(재물 흐름·지혜)을 채우는 개운 모드 — 막힌 길을 돌아 흐르게 하고, 돈과 시간이 지나갈 길을 먼저 내요',
+      guide: '물(재물 흐름·지혜)을 채우는 오행 보완 모드 — 막힌 길을 돌아 흐르게 하고, 돈과 시간이 지나갈 길을 먼저 내요',
       schedules: [
         { start: '07:00', end: '07:10', name: '아침 물 한 잔 (물길 열기)' },
         { start: '22:30', end: '22:40', name: '자기 전 3줄 기록 (흐름 남기기)' }
@@ -2191,7 +2191,7 @@
         { source: '명리 분석 노트', found: '재물운은 크게 한 번보다 작게 여러 번 흐르는 쪽이 오래 간다', insight: '작은 수입을 여러 번 만들어 흐르게 해요.' }
       ],
       dream: {
-        title: '나의 개운 만다라트',
+        title: '나의 오행 만다라트',
         vision: '돈과 시간이 막히지 않게 길을 내고, 흐르는 대로 크게 가는 한 해',
         resolution: '올해는 애쓰기보다 길을 냅니다. 돈이 들어오고 나가는 길을 한 장으로 보고, 조건과 가격을 먼저 말하고, 물과 잠을 일정에 넣습니다. 막히면 밀어붙이지 않고 돌아갈 길을 하나씩 찾습니다.',
         bucket: ['수입원 하나 더 만들기', '비상금 3개월치 채우기', '가족과 물가·바다 여행'],
@@ -2406,7 +2406,7 @@
       var els = Array.isArray(t.els) ? t.els : [];
       var names = els.map(function (k) { return EL_NAME[k] || k; }).join('·');
       var parts = els.map(function (k) { return EL_CLAUSE[k] || ''; }).filter(Boolean);
-      return names + ' 보완 개운 모드 — ' + parts.join(', ') + '요';
+      return names + ' 보완 모드 — ' + parts.join(', ') + '요';
     }
     var s = SEEDS[key];
     return s ? s.guide : '';
@@ -2415,10 +2415,10 @@
     if (key === 'custom') {
       var t = TN.current() || {};
       var els = Array.isArray(t.els) ? t.els : [];
-      return els.map(function (k) { return EL_NAME[k] || k; }).join('·') || '개운';
+      return els.map(function (k) { return EL_NAME[k] || k; }).join('·') || '오행';
     }
     var e = TN.elementByKey(key);
-    return e ? e.seal : '개운';
+    return e ? e.seal : '오행';
   }
 
   /* 지금 모드의 오행 이름(예: 물·나무). 이름·일주 URL로 들어온 개인 링크의 머리말에 쓴다. */
@@ -2433,7 +2433,7 @@
     return els.map(function (k) { return EL_NAME[k] || k; }).join('·');
   }
 
-  /* 개인 링크용 안내: 특정 일간(무토 등) 문구 없이 오행만으로 일반 개운 안내를 만든다. */
+  /* 개인 링크용 안내: 특정 일간(무토 등) 문구 없이 오행만으로 일반 오행 안내를 만든다. */
   var EL_OPEN = {
     water: '물로 막힌 길을 돌아 흐르게 하고',
     wood: '나무로 새 순서를 붙이고',
@@ -2453,7 +2453,7 @@
       els = e ? e.els : [];
     }
     var lines = els.map(function (k) { return EL_OPEN[k] || ''; }).filter(Boolean);
-    var head = '부족한 ' + names + ' 기운을 색과 리듬으로 채우는 개운 모드';
+    var head = '부족한 ' + names + ' 기운을 색과 리듬으로 채우는 오행 보완 모드';
     return lines.length ? head + ' — ' + lines.join(', ') + '요' : head + '예요';
   }
 
@@ -2570,7 +2570,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><img src="./logo-compass.png?v=2" alt="" width="40" height="40" decoding="async"></span>
         <div class="brand-text">
-          <h1>개운 타임노트</h1>
+          <h1>오행 타임노트</h1>
           <p class="brand-sub">부족한 기운을 채우는 하루 기록 · 만다라트</p>
         </div>
       </div>
@@ -2590,11 +2590,11 @@
       </div>
       <div class="saju-main" id="sajuMain">
         <div class="saju-body">
-          <p class="saju-guide" id="sajuGuide">무토(큰 산) 일간 · 부족한 물(재물 흐름)과 나무(돌파력)를 채우는 개운 모드 — 2026~2027 정비 후 2029 병자 대운을 준비해요</p>
-          <p class="saju-sub"><span id="sajuSubText">이 오행에 맞춘 추천 개운법이 채워져 있어요</span><span class="saju-tag" id="sajuTag">추천</span></p>
+          <p class="saju-guide" id="sajuGuide">무토(큰 산) 일간 · 부족한 물(재물 흐름)과 나무(돌파력)를 채우는 오행 보완 모드 — 2026~2027 정비 후 2029 병자 대운을 준비해요</p>
+          <p class="saju-sub"><span id="sajuSubText">이 오행에 맞춘 추천 루틴이 채워져 있어요</span><span class="saju-tag" id="sajuTag">추천</span></p>
         </div>
         <button type="button" class="saju-more" id="sajuMore">오행 바꾸기</button>
-        <button type="button" class="saju-more saju-recall" id="sajuLoadSample" hidden>추천 개운법 불러오기</button>
+        <button type="button" class="saju-more saju-recall" id="sajuLoadSample" hidden>추천 루틴 불러오기</button>
       </div>
     </div>
     <p class="notice">첫 1주일은 평가나 목표 압박 없이 기록만 쌓아 보세요. 꿈은 만다라트에서 81칸으로 펼칠 수 있어요.</p>
@@ -3148,31 +3148,31 @@
     <div class="tn-dialog saju-onboard" role="dialog" aria-modal="true" aria-labelledby="sajuOnboardTitle" aria-describedby="sajuOnboardLead">
       <p class="saju-onboard-mode" id="sajuOnboardMode">물·나무 보완 모드</p>
       <h2 id="sajuOnboardTitle">어떻게 시작할까요?</h2>
-      <p class="hint" id="sajuOnboardLead">이 오행에 맞춘 추천 개운법으로 먼저 채워 볼까요? 빈 노트로 시작해 직접 채울 수도 있어요.</p>
+      <p class="hint" id="sajuOnboardLead">이 오행에 맞춘 추천 루틴으로 먼저 채워 볼까요? 빈 노트로 시작해 직접 채울 수도 있어요.</p>
       <div class="saju-onboard-choices">
         <button type="button" class="saju-choice is-primary" id="sajuOnboardFill">
-          <b>✨ 추천 개운법 채우고 시작</b>
+          <b>✨ 추천 루틴 채우고 시작</b>
           <span>이 오행에 맞춘 고정 일정·실행 카드·인사이트·만다라트가 채워져요. 내 기록으로 고쳐 쓰면 돼요.</span>
         </button>
         <button type="button" class="saju-choice" id="sajuOnboardBlank">
           <b>📝 빈 노트로 깔끔하게 시작</b>
-          <span>오행 색감과 상단 가이드는 그대로 두고 기록은 비워 둬요. 나중에 추천 개운법을 불러올 수 있어요.</span>
+          <span>오행 색감과 상단 가이드는 그대로 두고 기록은 비워 둬요. 나중에 추천 루틴을 불러올 수 있어요.</span>
         </button>
       </div>
-      <p class="saju-onboard-foot">어느 쪽을 골라도 상단 배너의 <b>추천 개운법 불러오기</b>로 언제든 바꿀 수 있어요.</p>
+      <p class="saju-onboard-foot">어느 쪽을 골라도 상단 배너의 <b>추천 루틴 불러오기</b>로 언제든 바꿀 수 있어요.</p>
     </div>
   </div>
 
   <div class="tn-modal" id="sajuLoadModal" hidden>
-    <button type="button" class="tn-back" id="sajuLoadBack" aria-label="추천 개운법 불러오기 확인 창 닫기"></button>
+    <button type="button" class="tn-back" id="sajuLoadBack" aria-label="추천 루틴 불러오기 확인 창 닫기"></button>
     <div class="tn-dialog saju-load" role="dialog" aria-modal="true" aria-labelledby="sajuLoadTitle" aria-describedby="sajuLoadMsg">
       <div class="tn-dialog-head">
-        <h2 id="sajuLoadTitle">추천 개운법을 불러올까요?</h2>
+        <h2 id="sajuLoadTitle">추천 루틴을 불러올까요?</h2>
         <button type="button" class="btn small ghost" id="sajuLoadCancel">닫기</button>
       </div>
-      <p class="saju-load-msg" id="sajuLoadMsg">지금 적어 둔 고정 일정·실행 카드·인사이트·만다라트·비전보드가 이 오행의 추천 개운법으로 바뀌어요. 타임노트의 시간 기록은 그대로 남아요.</p>
+      <p class="saju-load-msg" id="sajuLoadMsg">지금 적어 둔 고정 일정·실행 카드·인사이트·만다라트·비전보드가 이 오행의 추천 루틴으로 바뀌어요. 타임노트의 시간 기록은 그대로 남아요.</p>
       <div class="tn-actions">
-        <button type="button" class="btn" id="sajuLoadGo">추천 개운법으로 바꾸기</button>
+        <button type="button" class="btn" id="sajuLoadGo">추천 루틴으로 바꾸기</button>
         <button type="button" class="btn ghost" id="sajuLoadCancel2">취소</button>
       </div>
     </div>
@@ -3217,7 +3217,7 @@
       <section class="tn-help-sec">
         <h3><span class="tn-help-no">4</span> 내 오행 모드</h3>
         <ul class="tn-help-list">
-          <li>맨 위 <b>오행 모드 배너</b>는 지금 내가 채우는 기운을 알려 줘요. <b>오행 바꾸기</b>를 누르면 다른 기운의 개운 예시로 바뀌어요.</li>
+          <li>맨 위 <b>오행 모드 배너</b>는 지금 내가 채우는 기운을 알려 줘요. <b>오행 바꾸기</b>를 누르면 다른 기운의 추천 루틴으로 바뀌어요.</li>
         </ul>
       </section>
       <p class="tn-help-foot">언제든 위쪽 <b>사용법</b> 버튼을 다시 눌러 이 안내를 볼 수 있어요.</p>
@@ -3233,9 +3233,9 @@
       </div>
       <p class="hint">고른 색은 다섯 탭 전체와 저장하는 배경화면 이미지에 함께 적용되고, 이 기기에 저장돼요.</p>
       <div class="tn-fieldset" id="sajuFieldset">
-        <h3 class="sub-title">사주 오행 개운 모드</h3>
-        <p class="hint">부족한 오행을 고르면 그 기운의 색과 상단 개운 가이드로 바로 바뀝니다. 예시 그대로일 때는 예시 기록도 함께 맞춰지고, 내 기록이 있으면 그대로 둡니다.</p>
-        <div class="tn-elements" id="themeElements" role="group" aria-label="사주 오행 개운 모드"></div>
+        <h3 class="sub-title">사주 오행 보완 모드</h3>
+        <p class="hint">부족한 오행을 고르면 그 기운의 색과 상단 오행 가이드로 바로 바뀝니다. 예시 그대로일 때는 예시 기록도 함께 맞춰지고, 내 기록이 있으면 그대로 둡니다.</p>
+        <div class="tn-elements" id="themeElements" role="group" aria-label="사주 오행 보완 모드"></div>
         <p class="tn-el-note" id="themeElNote" aria-live="polite">기본은 물·나무 보완 모드예요.</p>
       </div>
       <div class="tn-fieldset">
@@ -5590,7 +5590,7 @@
   window.__tnPickImport = pickImport;
   window.__tnSwitchTab = switchTab;
   window.__tnToast = toast;
-  /* 추천 개운법을 채운 직후처럼 일정 목록이 통째로 바뀔 때, 일정 추가 칸을 빈 상태에 맞춘다. */
+  /* 추천 루틴을 채운 직후처럼 일정 목록이 통째로 바뀔 때, 일정 추가 칸을 빈 상태에 맞춘다. */
   window.__tnSyncSchedForm = function () { setSchedFormOpen(state.schedules.length === 0); };
   /* 오행 모드를 바꿀 때, 아직 손대지 않은 예시 기록이면 새 오행 예시로 갈아 끼운다. */
   window.__tnApplySample = function (note) {
@@ -9315,7 +9315,7 @@
     return b;
   }
 
-  /* 사주 오행 개운 모드 버튼과 전환 */
+  /* 사주 오행 보완 모드 버튼과 전환 */
   function elName(key) {
     var e = T.elementByKey(key);
     return e ? e.name : '조합';
@@ -9386,12 +9386,12 @@
     var curEl = (T.current() && T.current().el) || '';
     elNote.textContent = curEl
       ? '지금은 ' + ((T.elementByKey(curEl) && T.elementByKey(curEl).name) || '직접 조합') + ' 보완 모드예요.'
-      : '오행을 고르면 개운 가이드가 켜지고, 예시 기록도 그 기운에 맞춰집니다.';
+      : '오행을 고르면 맞춤 가이드가 켜지고, 예시 기록도 그 기운에 맞춰집니다.';
   }
 })();
 </script>
 <script>
-/* 상단 개운 배너: 지금 오행 모드의 색·가이드·샘플 상태를 보여 주고 테마 창으로 이어 줍니다.
+/* 상단 오행 배너: 지금 오행 모드의 색·가이드·샘플 상태를 보여 주고 테마 창으로 이어 줍니다.
    ?name=·?ilju= 로 들어오면 그 사람 이름과 일주로 머리말을 바꾸고, 특정 일간 문구 없이 일반 안내를 씁니다. */
 (function () {
   'use strict';
@@ -9420,7 +9420,7 @@
     if (fold) {
       fold.textContent = folded ? '펼치기 ▼' : '접기 ▲';
       fold.setAttribute('aria-expanded', folded ? 'false' : 'true');
-      fold.setAttribute('aria-label', folded ? '개운 가이드 펼치기' : '개운 가이드 접기');
+      fold.setAttribute('aria-label', folded ? '오행 가이드 펼치기' : '오행 가이드 접기');
     }
     if (save) { try { localStorage.setItem(FOLD_KEY, folded ? '1' : '0'); } catch (e) { /* 저장 불가 환경 */ } }
   }
@@ -9452,8 +9452,8 @@
     if (!isPersonal) return;
     var names = S.elementNames(t.el || '');
     if (WHO.name && brandTitle) {
-      brandTitle.textContent = WHO.name + ' 님의 개운 타임노트';
-      document.title = WHO.name + ' 님의 개운 타임노트';
+      brandTitle.textContent = WHO.name + ' 님의 오행 타임노트';
+      document.title = WHO.name + ' 님의 오행 타임노트';
       var bt = brandTitle.parentNode;
       if (bt) bt.classList.add('is-personal');
     }
@@ -9469,12 +9469,12 @@
     var t = TN.current() || TN.DEFAULT_THEME;
     var key = t.el || '';
     paintWho(t);
-    if (mini) mini.textContent = '🌿 ' + (key ? S.sealFor(key) + ' 보완 모드' : '개운 모드');
+    if (mini) mini.textContent = '🌿 ' + (key ? S.sealFor(key) + ' 보완 모드' : '오행 보완 모드');
     if (!key) {
       bar.classList.add('is-off');
-      seal.textContent = '개운';
-      guide.textContent = '지금은 직접 고른 색 테마예요 — 부족한 오행을 고르면 그 기운의 색과 개운 가이드가 함께 켜져요.';
-      subText.textContent = '오행을 고르면 상단 가이드와 추천 개운법이 함께 맞춰져요.';
+      seal.textContent = '오행';
+      guide.textContent = '지금은 직접 고른 색 테마예요 — 부족한 오행을 고르면 그 기운의 색과 오행 가이드가 함께 켜져요.';
+      subText.textContent = '오행을 고르면 상단 가이드와 추천 루틴이 함께 맞춰져요.';
       if (tag) tag.hidden = true;
       if (loadBtn) loadBtn.hidden = true;
       return;
@@ -9490,9 +9490,9 @@
       tag.textContent = sample ? '추천' : '빈 노트';
     }
     subText.textContent = sample
-      ? '이 오행에 맞춘 추천 개운법이 채워져 있어요'
-      : (blank ? '나만의 개운 기록을 직접 채워 보세요' : '색과 가이드만 바뀌어요 · 내 기록은 그대로예요');
-    /* 빈 노트거나 내 기록으로 채우는 중이면, 언제든 추천 개운법을 다시 불러올 수 있게 둔다. */
+      ? '이 오행에 맞춘 추천 루틴이 채워져 있어요'
+      : (blank ? '나만의 기록을 직접 채워 보세요' : '색과 가이드만 바뀌어요 · 내 기록은 그대로예요');
+    /* 빈 노트거나 내 기록으로 채우는 중이면, 언제든 추천 루틴을 다시 불러올 수 있게 둔다. */
     if (loadBtn) loadBtn.hidden = sample;
   }
 
@@ -9513,7 +9513,7 @@
 })();
 </script>
 <script>
-/* 첫 방문 온보딩 선택 모달과 「추천 개운법 불러오기」.
+/* 첫 방문 온보딩 선택 모달과 「추천 루틴 불러오기」.
    기록도 없고 선택한 적도 없는 첫 방문자에게만 모달을 띄우고, 고른 뒤에는 다시 띄우지 않는다. */
 (function () {
   'use strict';
@@ -9544,7 +9544,7 @@
     var t = TN.current() || TN.DEFAULT_THEME;
     var key = t.el || '';
     var names = key ? S.elementNames(key) : '';
-    var mode = names ? names + ' 보완 모드' : '개운 모드';
+    var mode = names ? names + ' 보완 모드' : '오행 보완 모드';
     var who = (window.__sajuBanner && window.__sajuBanner.who) || {};
     if (who.name && who.ilju) return who.name + ' 님의 ' + who.ilju + ' · ' + mode;
     if (who.name) return who.name + ' 님의 ' + mode;
@@ -9566,7 +9566,7 @@
       if (!ok) return;
       closeOnboard();
       afterApply();
-      toast('추천 개운법을 채웠어요. 내 기록으로 고쳐 쓰세요.');
+      toast('추천 루틴을 채웠어요. 내 기록으로 고쳐 쓰세요.');
     });
     blankBtn.addEventListener('click', function () {
       var ok = false;
@@ -9578,7 +9578,7 @@
     });
   }
 
-  /* 「추천 개운법 불러오기」: 빈 노트면 바로, 내 기록이 있으면 확인 뒤에 덮어쓴다. */
+  /* 「추천 루틴 불러오기」: 빈 노트면 바로, 내 기록이 있으면 확인 뒤에 덮어쓴다. */
   function applyRecommendation() {
     var key = S.seedKeyForMode(TN.current());
     var ok = false;
@@ -9586,7 +9586,7 @@
     if (!ok) return;
     S.writeInit('sample', key);
     afterApply();
-    toast('추천 개운법을 채웠어요. 내 기록으로 고쳐 쓰세요.');
+    toast('추천 루틴을 채웠어요. 내 기록으로 고쳐 쓰세요.');
   }
   function openLoadConfirm() {
     if (!loadModal) { applyRecommendation(); return; }
