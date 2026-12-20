@@ -1684,6 +1684,73 @@
   }
   .tn-help-foot{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:12.5px;font-weight:700;color:var(--faint);line-height:1.5}
 
+
+  /* ---------- 🍅 뽀모도로 집중 타이머 ---------- */
+  .pomo-bar{
+    margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(180deg,#FFFFFF,var(--tn-AC986));box-shadow:var(--sh-sm);
+    display:grid;gap:10px;
+  }
+  .pomo-bar.running{border-color:var(--tn-AC728);box-shadow:0 0 0 3px rgba(var(--aqua-rgb),.10),var(--sh-sm)}
+  .pomo-bar.done{border-color:#FBD5DB;background:linear-gradient(180deg,#FFF9F9,#FFF1F2)}
+  .pomo-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .pomo-id{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 190px}
+  .pomo-face{font-size:22px;line-height:1;flex:none}
+  .pomo-idtext{min-width:0;display:flex;flex-direction:column}
+  .pomo-title{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--aqua-deep)}
+  .pomo-task{font-size:13px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .pomo-task.on{color:var(--ink);font-weight:700}
+  .pomo-display{display:flex;align-items:center;gap:8px;flex:none}
+  .pomo-mode{font-size:11.5px;font-weight:800;color:var(--aqua-deep);background:var(--tn-AC944);border:1px solid var(--tn-IN045);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pomo-clock{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;min-width:78px;text-align:right}
+  .pomo-bar.running .pomo-clock{color:var(--aqua-deep)}
+  .pomo-bar.done .pomo-clock{color:var(--coral-line)}
+  .pomo-ctrls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .pomo-ctrls .btn{min-height:44px;padding:7px 12px;font-size:13.5px;border-radius:12px;white-space:nowrap}
+  .pomo-ctrls .pomo-go{min-width:74px}
+  .pomo-ctrls .pomo-mute{min-width:44px;padding:7px 9px}
+  .pomo-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pomo-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pomo-presets .chip{min-height:44px;padding:6px 12px;font-size:12.5px;border-radius:999px}
+  .pomo-custom{display:inline-flex;align-items:center;gap:5px}
+  .pomo-custom input{width:62px;min-height:44px;padding:5px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-weight:700;text-align:right}
+  .pomo-custom-unit{font-size:12px;color:var(--muted);font-weight:700}
+  .pomo-custom .btn{min-height:44px;padding:4px 10px;font-size:12.5px;border-radius:10px}
+  .pomo-today{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--aqua-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pomo-sub .cal-quick{min-height:44px;padding:6px 12px;font-size:13px;border-radius:12px;white-space:nowrap}
+  .cal-btn{min-width:44px}
+  .pomo-link{white-space:nowrap}
+  .pomo-link-mini{padding:5px 9px;font-size:12.5px}
+  .today-sched .item{flex-wrap:wrap}
+  .today-sched .item span.n{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .today-sched .item .btn{min-height:44px;padding:5px 10px;font-size:12.5px;border-radius:11px;flex:none}
+  .sched-row.in-group{grid-template-columns:100px minmax(0,1fr) auto auto auto}
+  @media (max-width:520px){
+    .sched-row.in-group{grid-template-columns:auto minmax(0,1fr) auto auto auto}
+  }
+  @media (max-width:560px){
+    .pomo-bar{padding:12px;border-radius:18px}
+    .pomo-top{gap:8px}
+    .pomo-id{flex-basis:100%}
+    .pomo-display{flex:1 1 auto}
+    .pomo-ctrls{flex:1 1 auto;justify-content:flex-end}
+    .pomo-clock{font-size:26px;min-width:70px}
+    .pomo-today{margin-left:0;width:100%}
+  }
+  /* ---------- 📅 원터치 캘린더 일정 등록 ---------- */
+  .cal-dialog{width:min(520px,100%)}
+  .cal-dialog .field{margin:0 0 11px}
+  .cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0 0 11px}
+  .cal-grid .field{margin:0}
+  .cal-grid label.field{min-width:0}
+  @media (max-width:430px){.cal-grid{grid-template-columns:minmax(0,1fr)}}
+  .cal-preview{margin:2px 0 12px;padding:10px 12px;border:1px dashed var(--tn-IN045);border-radius:12px;background:var(--tn-AC986);font-size:13px;font-weight:700;color:var(--aqua-deep);letter-spacing:-.01em}
+  .cal-preview.bad{color:#E11D48;border-color:#FBD5DB;background:#FFF7F8}
+  .cal-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .cal-actions .btn{flex:1 1 150px;justify-content:center;text-align:center;white-space:nowrap}
+  .cal-actions #calIcsSubmit{flex:1 1 180px}
+  .cal-actions #calCancel{flex:0 0 auto}
+  .cal-google{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 </style>
 
 <script>
@@ -2614,6 +2681,44 @@
     <button type="button" class="tab" data-tab="board" role="tab" aria-selected="false" aria-controls="tab-board">비전보드</button>
   </nav>
 
+  <!-- 🍅 뽀모도로 집중 타이머 바 (타임노트 · 실행 카드 상단) -->
+  <section class="pomo-bar" id="pomoBar" aria-label="뽀모도로 집중 타이머" data-state="idle">
+    <div class="pomo-top">
+      <div class="pomo-id">
+        <span class="pomo-face" aria-hidden="true">🍅</span>
+        <div class="pomo-idtext">
+          <span class="pomo-title">집중 타이머</span>
+          <span class="pomo-task" id="pomoTask">할 일을 고르면 여기에 연결돼요</span>
+        </div>
+      </div>
+      <div class="pomo-display">
+        <span class="pomo-mode" id="pomoMode">25분 집중</span>
+        <span class="pomo-clock" id="pomoClock">25:00</span>
+      </div>
+      <div class="pomo-ctrls">
+        <button type="button" class="btn small pomo-go" id="pomoStart">시작</button>
+        <button type="button" class="btn small ghost" id="pomoReset">초기화</button>
+        <button type="button" class="btn small ghost" id="pomoComplete" disabled>완료 처리</button>
+        <button type="button" class="btn small ghost pomo-mute" id="pomoMute" aria-pressed="false" aria-label="알림음 켜짐" title="알림음 켜기/끄기">🔔</button>
+      </div>
+    </div>
+    <div class="pomo-sub">
+      <div class="pomo-presets" role="group" aria-label="뽀모도로 프리셋">
+        <button type="button" class="chip pomo-preset active" data-pomo="25" aria-pressed="true">25분 집중</button>
+        <button type="button" class="chip pomo-preset" data-pomo="5" aria-pressed="false">5분 휴식</button>
+        <button type="button" class="chip pomo-preset" data-pomo="50" aria-pressed="false">50분 딥워크</button>
+        <button type="button" class="chip pomo-preset" data-pomo="custom" aria-pressed="false">직접 설정</button>
+        <span class="pomo-custom" id="pomoCustomWrap" hidden>
+          <input id="pomoCustomMin" type="number" min="1" max="180" step="1" value="30" inputmode="numeric" aria-label="직접 설정 분">
+          <span class="pomo-custom-unit">분</span>
+          <button type="button" class="btn small ghost" id="pomoCustomApply">적용</button>
+        </span>
+      </div>
+      <span class="pomo-today" id="pomoToday">오늘 🍅 0회 · 0분</span>
+      <button type="button" class="btn small ghost cal-quick" id="calQuickAdd" aria-haspopup="dialog" aria-controls="calModal">📅 일정 추가</button>
+    </div>
+  </section>
+
   <section class="card" id="tabCfgPanel" hidden>
     <div class="card-head">
       <h2 class="card-title">탭 설정</h2>
@@ -3199,6 +3304,51 @@
     </div>
   </div>
 
+  <!-- 📅 원터치 캘린더 일정 등록 모달 -->
+  <div class="tn-modal" id="calModal" hidden>
+    <button type="button" class="tn-back" id="calBack" aria-label="캘린더 추가 창 닫기"></button>
+    <div class="tn-dialog cal-dialog" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+      <div class="tn-dialog-head">
+        <h2 id="calTitle">📅 캘린더에 일정 추가</h2>
+        <button type="button" class="btn small ghost" id="calClose">닫기</button>
+      </div>
+      <p class="hint">아이폰·기본 캘린더(.ics)나 구글 캘린더로 바로 보낼 수 있어요. 미리 알림은 .ics 파일에 담겨요.</p>
+      <form id="calForm" novalidate>
+        <label class="field">제목<input id="calEventTitle" type="text" maxlength="80" placeholder="예: 거래처 미팅" autocomplete="off"></label>
+        <div class="cal-grid">
+          <label class="field">날짜<input id="calDate" type="date"></label>
+          <label class="field">시작 시간<input id="calStart" type="time" value="09:00"></label>
+        </div>
+        <div class="cal-grid">
+          <label class="field">소요시간
+            <select id="calDuration">
+              <option value="30">30분</option>
+              <option value="60" selected>1시간</option>
+              <option value="120">2시간</option>
+              <option value="custom">직접 입력</option>
+            </select>
+          </label>
+          <label class="field" id="calCustomMinField" hidden>직접 입력(분)<input id="calCustomMin" type="number" min="1" max="720" step="5" value="90" inputmode="numeric"></label>
+          <label class="field">미리 알림
+            <select id="calRemind">
+              <option value="10">10분 전</option>
+              <option value="30" selected>30분 전</option>
+              <option value="60">1시간 전</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">메모 <span class="opt">(선택)</span><textarea id="calMemo" rows="2" maxlength="400" placeholder="장소, 준비물, 할 일 메모"></textarea></label>
+        <p class="cal-preview" id="calPreview"></p>
+        <div class="cal-actions">
+          <button type="submit" class="btn" id="calIcsSubmit">🗓 아이폰 캘린더(.ics)</button>
+          <a class="btn ghost cal-google" id="calGoogleLink" href="#" target="_blank" rel="noopener">📅 구글 캘린더</a>
+          <button type="button" class="btn small ghost" id="calCancel">닫기</button>
+        </div>
+        <p class="msg" id="calMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
   <div class="tn-modal" id="helpModal" hidden>
     <button type="button" class="tn-back" id="helpBack" aria-label="사용법 창 닫기"></button>
     <div class="tn-dialog tn-help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-describedby="helpLead">
@@ -3241,6 +3391,24 @@
           <li>맨 위 <b>오행 모드 배너</b>는 지금 내가 채우는 기운을 알려 줘요. <b>오행 바꾸기</b>를 누르면 다른 기운의 추천 루틴으로 바뀌어요.</li>
         </ul>
       </section>
+      <section class="tn-help-sec">
+        <h3><span class="tn-help-no">5</span> 🍅 뽀모도로 집중 타이머</h3>
+        <ul class="tn-help-list">
+          <li>탭 바로 아래 <b>집중 타이머</b>에서 <em>25분 집중 · 5분 휴식 · 50분 딥워크 · 직접 설정</em>을 고르고 <b>시작</b>을 눌러요. 일시정지·재개·초기화·완료 처리가 있어요.</li>
+          <li>실행 카드나 오늘의 고정 일정에서 <b>🍅 집중</b>을 누르면 그 할 일 제목이 타이머에 자동으로 연결돼 바로 시작돼요.</li>
+          <li>시간이 다 되면 알림음(<em>🔔</em> 버튼으로 음소거)과 브라우저 알림으로 알려 주고, 탭 제목에 남은 시간이 보여요. 오늘 완료한 횟수와 집중 시간은 이 기기에 자동 저장돼요.</li>
+        </ul>
+      </section>
+
+      <section class="tn-help-sec">
+        <h3><span class="tn-help-no">6</span> 📅 원터치 캘린더 일정 등록</h3>
+        <ul class="tn-help-list">
+          <li>오늘 기록·고정 일정·실행 카드 옆의 <b>📅</b> 버튼을 누르면 내용이 미리 채워진 캘린더 창이 열려요. <b>📅 일정 추가</b>로 빈 약속을 바로 적을 수도 있어요.</li>
+          <li><b>아이폰 캘린더(.ics)</b> — 표준 달력 파일(.ics)을 만들어 아이폰·기본 캘린더로 바로 추가해요. 미리 알림(10분·30분·1시간 전)도 함께 들어가요.</li>
+          <li><b>구글 캘린더</b> — 새 탭에서 제목·시간·메모가 채워진 구글 캘린더 일정 입력 화면이 열려요.</li>
+        </ul>
+      </section>
+
       <p class="tn-help-foot">언제든 위쪽 <b>사용법</b> 버튼을 다시 눌러 이 안내를 볼 수 있어요.</p>
     </div>
   </div>
@@ -3359,6 +3527,8 @@
   var KEY = 'timeNoteSaju.v1';
   var SYNCAT = 'timeNoteSaju.syncAt';
   var MIN = 60000, DAY = 86400000;
+  var POMO_KEY = KEY.replace(/\.v1$/, '') + '.pomodoro.v1';
+  var POMO_BASE_TITLE = document.title;
   var WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일'];
   var DEFAULT_CATS = [
     { id: 'c-work',     name: '업무',   color: '#1B2A4A' },
@@ -3831,6 +4001,520 @@
     toast(rec.categoryName + ' ' + durText(Date.parse(rec.end) - Date.parse(rec.start)) + ' 저장했어요.');
   }
 
+  /* ============================================================
+     🍅 뽀모도로 집중 타이머 & 📅 원터치 캘린더 일정 등록
+     ============================================================ */
+  var POMO_PRESETS = {
+    '25': { mode: 'focus', label: '25분 집중', min: 25 },
+    '5':  { mode: 'break', label: '5분 휴식', min: 5 },
+    '50': { mode: 'deep',  label: '50분 딥워크', min: 50 }
+  };
+  var pomo = { preset: '25', mode: 'focus', label: '25분 집중', min: 25, totalSec: 25 * 60, remainSec: 25 * 60, running: false, endsAt: 0, finished: false, recorded: false, task: '' };
+  var pomoLog = { v: 1, days: {}, muted: false };
+  var pomoAudio = null;
+
+  function loadPomoLog() {
+    try {
+      var o = JSON.parse(localStorage.getItem(POMO_KEY) || 'null');
+      if (o && typeof o === 'object') {
+        pomoLog = { v: 1, days: (o.days && typeof o.days === 'object' && !Array.isArray(o.days)) ? o.days : {}, muted: !!o.muted };
+      }
+    } catch (e) { /* 저장된 기록이 없거나 깨졌으면 빈 값으로 시작 */ }
+  }
+  function savePomoLog() {
+    try { localStorage.setItem(POMO_KEY, JSON.stringify(pomoLog)); } catch (e) { /* 저장 불가 환경 */ }
+  }
+  function todayPomo() {
+    var e = pomoLog.days[dateKey(Date.now())];
+    return (e && typeof e === 'object') ? e : { sessions: 0, focusMin: 0 };
+  }
+  function ensureTodayPomo() {
+    var k = dateKey(Date.now());
+    var e = pomoLog.days[k];
+    if (!e || typeof e !== 'object') { e = { sessions: 0, focusMin: 0 }; pomoLog.days[k] = e; }
+    if (typeof e.sessions !== 'number') e.sessions = 0;
+    if (typeof e.focusMin !== 'number') e.focusMin = 0;
+    return e;
+  }
+  function pomoClockText() {
+    var t = Math.max(0, Math.floor(pomo.remainSec));
+    return pad(Math.floor(t / 60)) + ':' + pad(t % 60);
+  }
+  function paintPomoTitle() {
+    var base = POMO_BASE_TITLE || document.title;
+    if (pomo.running || (!pomo.finished && pomo.remainSec < pomo.totalSec)) {
+      document.title = pomoClockText() + ' 🍅 ' + (pomo.task || pomo.label) + ' · ' + base;
+    } else if (pomo.finished) {
+      document.title = '완료! 🍅 ' + (pomo.task || pomo.label) + ' · ' + base;
+    } else {
+      document.title = base;
+    }
+  }
+  function ensureAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!pomoAudio) pomoAudio = new AC();
+      if (pomoAudio.state === 'suspended' && pomoAudio.resume) pomoAudio.resume();
+      return pomoAudio;
+    } catch (e) { return null; }
+  }
+  function playChime() {
+    if (pomoLog.muted) return;
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime + 0.03;
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, t0 + i * 0.16);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.16);
+        g.gain.exponentialRampToValueAtTime(0.15, t0 + i * 0.16 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.16 + 0.55);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + i * 0.16); o.stop(t0 + i * 0.16 + 0.6);
+      });
+    } catch (e) { /* 소리 재생 불가 환경 */ }
+  }
+  function askPomoNotify() {
+    try {
+      if (window.Notification && Notification.permission === 'default' && Notification.requestPermission) Notification.requestPermission();
+    } catch (e) { /* 알림 권한 요청 불가 */ }
+  }
+  function pomoNotify(text) {
+    try {
+      if (window.Notification && Notification.permission === 'granted') new Notification('🍅 뽀모도로', { body: text });
+    } catch (e) { /* 알림 표시 불가 */ }
+  }
+  function renderPomo() {
+    var bar = $('#pomoBar');
+    if (!bar) return;
+    var clock = $('#pomoClock');
+    if (clock) clock.textContent = pomoClockText();
+    var mode = $('#pomoMode');
+    if (mode) mode.textContent = pomo.label;
+    var taskEl = $('#pomoTask');
+    if (taskEl) {
+      taskEl.textContent = pomo.task ? '집중 대상 · ' + pomo.task : (pomo.mode === 'break' ? '잠깐 쉬어 가요 ☕' : '할 일을 고르면 여기에 연결돼요');
+      taskEl.classList.toggle('on', !!pomo.task);
+    }
+    var stateName = pomo.running ? 'running' : (pomo.finished ? 'done' : (pomo.remainSec < pomo.totalSec ? 'paused' : 'idle'));
+    bar.classList.toggle('running', stateName === 'running');
+    bar.classList.toggle('paused', stateName === 'paused');
+    bar.classList.toggle('done', stateName === 'done');
+    bar.setAttribute('data-state', stateName);
+    var startBtn = $('#pomoStart');
+    if (startBtn) {
+      startBtn.textContent = pomo.running ? '일시정지' : (pomo.finished ? '다시 시작' : (pomo.remainSec < pomo.totalSec ? '재개' : '시작'));
+    }
+    var comp = $('#pomoComplete');
+    if (comp) comp.disabled = (!pomo.running && !pomo.finished && pomo.remainSec === pomo.totalSec);
+    $$('.pomo-preset').forEach(function (b) {
+      var on = b.getAttribute('data-pomo') === pomo.preset;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var wrap = $('#pomoCustomWrap');
+    if (wrap) wrap.hidden = pomo.preset !== 'custom';
+    var mute = $('#pomoMute');
+    if (mute) {
+      mute.textContent = pomoLog.muted ? '🔕' : '🔔';
+      mute.setAttribute('aria-pressed', pomoLog.muted ? 'true' : 'false');
+      mute.setAttribute('aria-label', pomoLog.muted ? '알림음 꺼짐' : '알림음 켜짐');
+      mute.title = pomoLog.muted ? '알림음 켜기' : '알림음 끄기';
+    }
+    var todayEl = $('#pomoToday');
+    if (todayEl) {
+      var td = todayPomo();
+      todayEl.textContent = '오늘 🍅 ' + (td.sessions || 0) + '회 · ' + (td.focusMin || 0) + '분';
+    }
+    paintPomoTitle();
+  }
+  function applyPomoPreset(key) {
+    var k = String(key || '25'), min, label, mode;
+    if (k === 'custom') {
+      var raw = $('#pomoCustomMin') ? Number($('#pomoCustomMin').value) : 30;
+      if (!isFinite(raw) || raw < 1) raw = 30;
+      raw = Math.min(180, Math.round(raw));
+      if ($('#pomoCustomMin')) $('#pomoCustomMin').value = String(raw);
+      min = raw; label = min + '분 직접 설정'; mode = 'focus';
+    } else {
+      if (!POMO_PRESETS[k]) k = '25';
+      min = POMO_PRESETS[k].min; label = POMO_PRESETS[k].label; mode = POMO_PRESETS[k].mode;
+    }
+    var wasRunning = pomo.running || (pomo.remainSec < pomo.totalSec && !pomo.finished);
+    pomo.preset = k; pomo.mode = mode; pomo.label = label; pomo.min = min;
+    pomo.totalSec = min * 60; pomo.remainSec = pomo.totalSec;
+    pomo.running = false; pomo.finished = false; pomo.recorded = false; pomo.endsAt = 0;
+    renderPomo();
+    if (wasRunning) toast(label + '으로 바꾸고 타이머를 초기화했어요.');
+  }
+  function togglePomo() {
+    if (pomo.running) {
+      var now = Date.now();
+      pomo.remainSec = Math.max(0, Math.ceil((pomo.endsAt - now) / 1000));
+      pomo.running = false; pomo.endsAt = 0;
+      renderPomo();
+      return;
+    }
+    if (pomo.finished || pomo.remainSec <= 0) {
+      pomo.finished = false; pomo.recorded = false; pomo.remainSec = pomo.totalSec;
+    }
+    pomo.running = true; pomo.endsAt = Date.now() + pomo.remainSec * 1000;
+    ensureAudio();
+    askPomoNotify();
+    renderPomo();
+  }
+  function resetPomo(silent) {
+    pomo.running = false; pomo.endsAt = 0; pomo.finished = false; pomo.recorded = false;
+    pomo.remainSec = pomo.totalSec;
+    renderPomo();
+    if (!silent) toast('타이머를 초기화했어요.');
+  }
+  function finishPomodoro() {
+    var now = Date.now();
+    if (pomo.running) {
+      pomo.remainSec = Math.max(0, Math.ceil((pomo.endsAt - now) / 1000));
+      if (pomo.remainSec > 0) return;
+    }
+    pomo.running = false; pomo.endsAt = 0; pomo.finished = true; pomo.remainSec = 0;
+    var td = todayPomo();
+    if (!pomo.recorded) {
+      pomo.recorded = true;
+      if (pomo.mode !== 'break') {
+        var e = ensureTodayPomo();
+        e.sessions += 1;
+        e.focusMin += Math.max(1, Math.round(pomo.totalSec / 60));
+        savePomoLog();
+        td = e;
+      }
+    }
+    playChime();
+    var msg = pomo.mode === 'break'
+      ? '☕ ' + pomo.label + ' 끝! 다시 집중해 볼까요?'
+      : '🍅 ' + pomo.label + ' 완료! 오늘 🍅 ' + (td.sessions || 0) + '회 · ' + (td.focusMin || 0) + '분';
+    pomoNotify(msg);
+    toast(msg);
+    renderPomo();
+  }
+  function completePomo() {
+    if (pomo.finished) { resetPomo(true); toast('타이머를 초기화했어요.'); return; }
+    var started = pomo.running || pomo.remainSec < pomo.totalSec;
+    if (!started) { toast('먼저 타이머를 시작해 주세요.'); return; }
+    var remainNow = pomo.running ? Math.max(0, Math.ceil((pomo.endsAt - Date.now()) / 1000)) : pomo.remainSec;
+    var elapsedSec = Math.max(0, pomo.totalSec - remainNow);
+    pomo.running = false; pomo.endsAt = 0; pomo.finished = true; pomo.remainSec = 0;
+    if (!pomo.recorded) {
+      pomo.recorded = true;
+      if (pomo.mode !== 'break') {
+        var e = ensureTodayPomo();
+        var mins = Math.max(1, Math.round(elapsedSec / 60));
+        e.sessions += 1;
+        e.focusMin += mins;
+        savePomoLog();
+        toast('🍅 ' + mins + '분 집중을 기록했어요. 오늘 🍅 ' + e.sessions + '회 · ' + e.focusMin + '분');
+      } else {
+        toast('☕ 휴식 시간을 마쳤어요.');
+      }
+    }
+    renderPomo();
+  }
+  function linkPomoTask(title) {
+    var name = String(title == null ? '' : title).replace(/\s+/g, ' ').trim().slice(0, 80);
+    pomo.task = name;
+    if (!pomo.running) {
+      if (pomo.finished || pomo.remainSec <= 0) { pomo.finished = false; pomo.recorded = false; pomo.remainSec = pomo.totalSec; }
+      pomo.running = true;
+      pomo.endsAt = Date.now() + pomo.remainSec * 1000;
+      ensureAudio();
+      askPomoNotify();
+      toast(name ? '🍅 ' + name + ' 집중을 시작했어요.' : '🍅 집중을 시작했어요.');
+    } else {
+      toast(name ? '🍅 집중 대상을 「' + name + '」로 바꿨어요.' : '🍅 집중 중이에요.');
+    }
+    renderPomo();
+  }
+  function pomoTick() {
+    if (!pomo.running) return;
+    var now = Date.now();
+    var remain = Math.max(0, Math.ceil((pomo.endsAt - now) / 1000));
+    if (remain !== pomo.remainSec) {
+      pomo.remainSec = remain;
+      var pClock = $('#pomoClock'); if (pClock) pClock.textContent = pomoClockText();
+      paintPomoTitle();
+    }
+    if (remain <= 0) finishPomodoro();
+  }
+  function togglePomoMute() {
+    pomoLog.muted = !pomoLog.muted;
+    savePomoLog();
+    renderPomo();
+    toast(pomoLog.muted ? '알림음을 껐어요.' : '알림음을 켰어요.');
+  }
+
+  /* ---------- 📅 캘린더: .ics + 구글 캘린더 링크 ---------- */
+  function pad2n(n) { return (n < 10 ? '0' : '') + n; }
+  function nextHalfHour() {
+    var d = new Date(Date.now() + 5 * MIN);
+    d.setSeconds(0, 0);
+    var m = d.getMinutes();
+    if (m <= 30) d.setMinutes(30);
+    else { d.setHours(d.getHours() + 1); d.setMinutes(0); }
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function schedMinutes(startStr, endStr) {
+    var p1 = parseHM(startStr), p2 = parseHM(endStr);
+    if (!p1 || !p2) return 60;
+    var diff = (p2.h * 60 + p2.m) - (p1.h * 60 + p1.m);
+    if (diff <= 0) diff += 24 * 60;
+    return Math.max(15, Math.round(diff));
+  }
+  function nextDateForWeekday(dayIdx) {
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    var cur = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() + ((Number(dayIdx) - cur + 7) % 7));
+    return dateKey(d.getTime());
+  }
+  function parseDateStr(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { y: y, mo: mo, d: d };
+  }
+  /* 입력한 날짜·시간은 한국 시간(Asia/Seoul, UTC+9) 기준 벽시계로 계산해요 */
+  function calRange(opts) {
+    var p = parseDateStr(opts.date), hm = parseHM(opts.start);
+    var mins = Number(opts.minutes);
+    if (!p || !hm || !isFinite(mins) || mins <= 0) return null;
+    var startWall = Date.UTC(p.y, p.mo - 1, p.d, hm.h, hm.m, 0);
+    var endWall = startWall + Math.round(mins) * MIN;
+    function parts(ms) {
+      var d = new Date(ms);
+      return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+    }
+    return { start: parts(startWall), end: parts(endWall), startWall: startWall, endWall: endWall };
+  }
+  function icsEsc(v) {
+    return String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function icsStamp(o) { return o.y + pad2n(o.mo) + pad2n(o.d) + 'T' + pad2n(o.h) + pad2n(o.mi) + '00'; }
+  function buildIcs(opts) {
+    var r = calRange(opts);
+    if (!r) return '';
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TimeNote//TimeNote Calendar//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul',
+      'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD',
+      'END:VTIMEZONE',
+      'BEGIN:VEVENT',
+      'UID:' + uid() + '@time-note',
+      'DTSTAMP:' + stamp,
+      'DTSTART;TZID=Asia/Seoul:' + icsStamp(r.start),
+      'DTEND;TZID=Asia/Seoul:' + icsStamp(r.end),
+      'SUMMARY:' + icsEsc(opts.title || '일정')
+    ];
+    if (opts.memo) lines.push('DESCRIPTION:' + icsEsc(opts.memo));
+    lines.push(
+      'BEGIN:VALARM',
+      'TRIGGER:-PT' + Math.round(Number(opts.remind) || 30) + 'M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEsc(opts.title || '일정') + ' 알림',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    );
+    return lines.join('\r\n') + '\r\n';
+  }
+  function buildGoogleCalUrl(opts) {
+    var r = calRange(opts);
+    if (!r) return '';
+    var q = [
+      'action=TEMPLATE',
+      'text=' + encodeURIComponent(opts.title || ''),
+      'dates=' + icsStamp(r.start) + '/' + icsStamp(r.end),
+      'ctz=Asia/Seoul',
+      'details=' + encodeURIComponent(opts.memo || '')
+    ];
+    return 'https://calendar.google.com/calendar/render?' + q.join('&');
+  }
+  function isIOSDevice() {
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function downloadIcs(opts) {
+    var text = buildIcs(opts);
+    if (!text) return '';
+    var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var fname = 'time-note-' + String(opts.date || '').replace(/-/g, '') + '-' + String(opts.start || '').replace(':', '') + '.ics';
+    try {
+      var a = document.createElement('a');
+      a.href = url;
+      /* 아이폰 사파리: download 속성을 붙이면 파일로 저장되므로 빼고 열어 캘린더 추가 시트를 띄워요 */
+      if (!isIOSDevice()) a.download = fname;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    } catch (e) {
+      try { window.location.href = url; } catch (e2) { /* 무시 */ }
+    }
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* 무시 */ } }, 60000);
+    return text;
+  }
+  var calLastFocus = null;
+  function readCalForm(loose) {
+    var title = $('#calEventTitle') ? $('#calEventTitle').value.trim() : '';
+    var date = $('#calDate') ? $('#calDate').value : '';
+    var start = $('#calStart') ? $('#calStart').value : '';
+    var durSel = $('#calDuration') ? $('#calDuration').value : '60';
+    var minutes = durSel === 'custom' ? Number($('#calCustomMin') ? $('#calCustomMin').value : 0) : Number(durSel);
+    var remind = Number($('#calRemind') ? $('#calRemind').value : 30) || 30;
+    var memo = $('#calMemo') ? $('#calMemo').value.trim() : '';
+    if (!title && !loose) return { ok: false, error: '제목을 적어 주세요.' };
+    if (!parseDateStr(date)) return { ok: false, error: '날짜를 골라 주세요.' };
+    if (!parseHM(start)) return { ok: false, error: '시작 시간을 넣어 주세요.' };
+    if (!isFinite(minutes) || minutes <= 0) return { ok: false, error: '소요시간을 분 단위로 1분 이상 넣어 주세요.' };
+    if (minutes > 720) return { ok: false, error: '소요시간은 12시간(720분) 이하로 넣어 주세요.' };
+    minutes = Math.round(minutes);
+    return { ok: true, title: title.slice(0, 80), date: date, start: start, minutes: minutes, remind: remind, memo: memo.slice(0, 400) };
+  }
+  function syncCalPreview() {
+    var custom = $('#calDuration') && $('#calDuration').value === 'custom';
+    var cf = $('#calCustomMinField');
+    if (cf) cf.hidden = !custom;
+    var o = readCalForm(true);
+    var pv = $('#calPreview');
+    var link = $('#calGoogleLink');
+    if (!o.ok) {
+      if (pv) { pv.textContent = o.error; pv.classList.add('bad'); }
+      if (link) link.setAttribute('href', '#');
+      return;
+    }
+    var r = calRange(o);
+    var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+    var dt = new Date(Date.UTC(r.start.y, r.start.mo - 1, r.start.d));
+    var wd = dayNames[dt.getUTCDay()];
+    var dur = o.minutes >= 60
+      ? (Math.floor(o.minutes / 60) + '시간' + (o.minutes % 60 ? ' ' + (o.minutes % 60) + '분' : ''))
+      : (o.minutes + '분');
+    var rem = o.remind >= 60 ? (o.remind / 60) + '시간 전' : o.remind + '분 전';
+    if (pv) {
+      pv.textContent = (o.title ? '' : '제목을 적으면 ') + r.start.mo + '월 ' + r.start.d + '일 (' + wd + ') ' + pad(r.start.h) + ':' + pad(r.start.mi) + ' – ' + pad(r.end.h) + ':' + pad(r.end.mi) + ' · ' + dur + ' · ' + rem + ' 알림';
+      pv.classList.remove('bad');
+    }
+    if (link) link.setAttribute('href', o.title ? buildGoogleCalUrl(o) : '#');
+  }
+  function openCalModal(prefill) {
+    prefill = prefill || {};
+    var modalEl = $('#calModal');
+    if (!modalEl) return;
+    $('#calEventTitle').value = prefill.title || '';
+    $('#calDate').value = prefill.date || dateKey(Date.now());
+    $('#calStart').value = prefill.start || nextHalfHour();
+    var mins = Math.round(Number(prefill.minutes || 60));
+    if (!isFinite(mins) || mins <= 0) mins = 60;
+    if (mins === 30 || mins === 60 || mins === 120) {
+      $('#calDuration').value = String(mins);
+      $('#calCustomMin').value = '90';
+    } else {
+      $('#calDuration').value = 'custom';
+      $('#calCustomMin').value = String(mins);
+    }
+    var remind = Number(prefill.remind || 30);
+    $('#calRemind').value = (remind === 10 || remind === 60) ? String(remind) : '30';
+    $('#calMemo').value = prefill.memo || '';
+    $('#calMsg').textContent = '';
+    syncCalPreview();
+    calLastFocus = document.activeElement;
+    modalEl.hidden = false;
+    setTimeout(function () {
+      try {
+        if (!prefill.title && $('#calEventTitle')) $('#calEventTitle').focus();
+        else if ($('#calClose')) $('#calClose').focus();
+      } catch (e) { /* 무시 */ }
+    }, 30);
+  }
+  function closeCalModal() {
+    var modalEl = $('#calModal');
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    if (calLastFocus && calLastFocus.focus) { try { calLastFocus.focus(); } catch (e) { /* 무시 */ } }
+  }
+  function calIconButton(opts, label) {
+    return el('button', {
+      type: 'button', class: 'btn small ghost cal-btn', title: '캘린더에 추가', 'aria-label': (label || opts.title || '일정') + ' 캘린더에 추가',
+      onclick: function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); openCalModal(opts); }
+    }, '📅');
+  }
+  function pomoLinkButton(title, cls) {
+    return el('button', {
+      type: 'button', class: 'btn small ghost pomo-link' + (cls ? ' ' + cls : ''),
+      onclick: function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); linkPomoTask(title); }
+    }, '🍅 집중');
+  }
+  function initPomodoro() {
+    loadPomoLog();
+    var startBtn = $('#pomoStart');
+    if (startBtn) startBtn.addEventListener('click', togglePomo);
+    var resetBtn = $('#pomoReset');
+    if (resetBtn) resetBtn.addEventListener('click', function () { resetPomo(false); });
+    var compBtn = $('#pomoComplete');
+    if (compBtn) compBtn.addEventListener('click', completePomo);
+    var muteBtn = $('#pomoMute');
+    if (muteBtn) muteBtn.addEventListener('click', togglePomoMute);
+    $$('.pomo-preset').forEach(function (b) {
+      b.addEventListener('click', function () { applyPomoPreset(b.getAttribute('data-pomo')); });
+    });
+    var applyCustom = $('#pomoCustomApply');
+    if (applyCustom) applyCustom.addEventListener('click', function () { applyPomoPreset('custom'); });
+    var customIn = $('#pomoCustomMin');
+    if (customIn) customIn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); applyPomoPreset('custom'); }
+    });
+    var quick = $('#calQuickAdd');
+    if (quick) quick.addEventListener('click', function () { openCalModal({}); });
+    [ $('#calClose'), $('#calCancel'), $('#calBack') ].forEach(function (b) { if (b) b.addEventListener('click', closeCalModal); });
+    var calForm = $('#calForm');
+    if (calForm) calForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var o = readCalForm();
+      if (!o.ok) {
+        $('#calMsg').textContent = o.error;
+        if ($('#calPreview')) { $('#calPreview').textContent = o.error; $('#calPreview').classList.add('bad'); }
+        return;
+      }
+      downloadIcs(o);
+      $('#calMsg').textContent = '아이폰·기본 캘린더용 .ics 파일을 만들었어요. 열어서 일정을 추가해 주세요.';
+      toast('📅 .ics 달력 파일을 만들었어요.');
+    });
+    ['calEventTitle', 'calDate', 'calStart', 'calDuration', 'calCustomMin', 'calRemind', 'calMemo'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (!n) return;
+      n.addEventListener('input', syncCalPreview);
+      n.addEventListener('change', syncCalPreview);
+    });
+    var gLink = $('#calGoogleLink');
+    if (gLink) gLink.addEventListener('click', function (ev) {
+      var o = readCalForm();
+      if (!o.ok) {
+        ev.preventDefault();
+        $('#calMsg').textContent = o.error;
+        toast(o.error);
+        return;
+      }
+      gLink.setAttribute('href', buildGoogleCalUrl(o));
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && $('#calModal') && !$('#calModal').hidden) closeCalModal();
+    });
+    setInterval(pomoTick, 250);
+    renderPomo();
+  }
+
   /* ---------- categories ---------- */
   function renderCats() {
     var grid = $('#catGrid');
@@ -4003,6 +4687,12 @@
         ));
       } else {
         row.appendChild(el('div', { class: 'rec-actions' },
+          calIconButton({
+            title: r.categoryName + (r.memo ? ' · ' + r.memo : ''),
+            date: dateKey(rs), start: hhmm(rs),
+            minutes: Math.max(15, Math.round((re - rs) / MIN)),
+            memo: r.memo || ''
+          }, r.categoryName),
           el('button', { type: 'button', class: 'btn small ghost', onclick: function () { editingRec = r.id; confirmingRec = null; renderTimeline(); } }, '수정'),
           el('button', { type: 'button', class: 'btn small danger', onclick: function () { confirmingRec = r.id; editingRec = null; renderTimeline(); } }, '삭제')
         ));
@@ -4109,7 +4799,13 @@
     items.forEach(function (s) {
       box.appendChild(el('div', { class: 'item' },
         el('b', { text: s.start + '–' + s.end }),
-        el('span', { class: 'n', text: s.name })
+        el('span', { class: 'n', text: s.name }),
+        pomoLinkButton(s.name, 'pomo-link-mini'),
+        calIconButton({
+          title: s.name, date: dateKey(Date.now()), start: s.start,
+          minutes: schedMinutes(s.start, s.end),
+          memo: '고정 일정 · ' + WEEKDAYS[s.day] + '요일 ' + s.start + '–' + s.end
+        }, s.name)
       ));
     });
   }
@@ -4138,6 +4834,11 @@
         group.appendChild(el('div', { class: 'sched-row in-group', 'data-id': s.id },
           el('span', { class: 'sched-time', text: s.start + ' – ' + s.end }),
           el('span', { class: 'sched-name', text: s.name }),
+          calIconButton({
+            title: s.name, date: nextDateForWeekday(s.day), start: s.start,
+            minutes: schedMinutes(s.start, s.end),
+            memo: '고정 일정 · ' + WEEKDAYS[s.day] + '요일 ' + s.start + '–' + s.end
+          }, s.name),
           el('button', { type: 'button', class: 'btn small ghost', onclick: function () { loadSched(s.id); } }, '수정'),
           el('button', { type: 'button', class: 'btn small danger', onclick: function () { delSched(s.id); } }, '삭제')
         ));
@@ -4496,6 +5197,16 @@
           }, '↩ 진행 중으로 되돌리기'));
         }
         item.appendChild(el('div', { class: 'actions' },
+          el('button', { type: 'button', class: 'btn small ghost pomo-link', onclick: function () { linkPomoTask(c.action || c.problem); } }, '🍅 집중'),
+          el('button', {
+            type: 'button', class: 'btn small ghost cal-btn', title: '캘린더에 추가', 'aria-label': '캘린더에 추가',
+            onclick: function () {
+              openCalModal({
+                title: String(c.action || c.problem).slice(0, 80), date: dateKey(Date.now()), start: nextHalfHour(), minutes: 60,
+                memo: '실행 카드 · 문제: ' + c.problem + (c.action ? '\n행동: ' + c.action : '')
+              });
+            }
+          }, '📅'),
           el('button', {
             type: 'button', class: 'btn small ghost' + (c.status === '완료' ? ' on' : ''), onclick: function () { verdict(c.id, '완료'); }
           }, '완료'),
@@ -5330,6 +6041,7 @@
 
   /* ---------- 전체 데이터 초기화 ---------- */
   var RESET_KEYS = ['timeNoteSaju.v1', 'dreamMandalartSaju.v1', 'timeNoteSajuInit.v1', 'timeNoteSajuMandalaArchive.v1', 'timeNoteInsightTypes.v1', 'timeNoteSaju.syncAt'];
+  RESET_KEYS.push(POMO_KEY);
   var RESET_FLAG = 'timeNoteSajuResetDone';
   function resetAllData() {
     var finished = false;
@@ -5368,6 +6080,7 @@
   /* ---------- render all ---------- */
   function renderAll() {
     renderTimer();
+    renderPomo();
     renderCats();
     renderTimeline();
     renderTodaySched();
@@ -5396,6 +6109,7 @@
     }
     var nowClock = $('#nowClock');
     if (nowClock) nowClock.textContent = hhmm(now);
+    pomoTick();
     var dk = dateKey(now);
     if (dk !== lastDayKey) { lastDayKey = dk; renderAll(); }
   }
@@ -5428,6 +6142,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     TAB_KEYS.forEach(function (k) { var s = $('#tab-' + k); if (s) s.hidden = (k !== name); });
+    var pBar = $('#pomoBar'); if (pBar) pBar.hidden = !(name === 'note' || name === 'cards');
     if (window.__dmShow && (name === 'mandala' || name === 'board')) { window.__dmShow(name); renderStoreInfo(); }
     var bar = $('#tabs');
     if (bar) {
@@ -5491,6 +6206,7 @@
   }
 
   function init() {
+    initPomodoro();
     $('#tabs').addEventListener('click', function (ev) {
       var b = ev.target.closest('.tab'); if (!b) return;
       switchTab(b.getAttribute('data-tab'));
@@ -5650,6 +6366,19 @@
   window.__tnSwitchTab = switchTab;
   window.__tnToast = toast;
   window.__tnResetAll = resetAllData;
+  window.__tnPomodoro = {
+    KEY: POMO_KEY,
+    state: function () { return clone(pomo); },
+    log: function () { return clone(pomoLog); },
+    start: function (task) { if (task) pomo.task = String(task).slice(0, 80); togglePomo(); return clone(pomo); },
+    pause: togglePomo,
+    reset: function () { resetPomo(true); },
+    complete: completePomo,
+    preset: function (k) { applyPomoPreset(String(k)); },
+    link: linkPomoTask,
+    /* 시험용: 남은 시간을 줄여 타이머가 바로 끝나게 한다 */ mutate: function (patch) { if (patch && typeof patch.remainSec === 'number') { pomo.remainSec = patch.remainSec; if (pomo.running) pomo.endsAt = Date.now() + pomo.remainSec * 1000; } renderPomo(); return clone(pomo); }
+  };
+  window.__tnCalendar = { buildIcs: buildIcs, buildGoogleCalUrl: buildGoogleCalUrl, open: openCalModal, close: closeCalModal, read: readCalForm, range: calRange };
   /* 추천 루틴을 채운 직후처럼 일정 목록이 통째로 바뀔 때, 일정 추가 칸을 빈 상태에 맞춘다. */
   window.__tnSyncSchedForm = function () { setSchedFormOpen(state.schedules.length === 0); };
   /* 오행 모드를 바꿀 때, 아직 손대지 않은 예시 기록이면 새 오행 예시로 갈아 끼운다. */
